@@ -453,6 +453,10 @@ html:not([lang^="en"]) .mini-title {
 }
 .page-head { margin-bottom: clamp(2.2rem, 5vh, 3.4rem); }
 .page-head h1 { font-family: var(--serif-zh); font-size: clamp(1.25rem, 2.8vw, 1.75rem); letter-spacing: 0.12em; font-weight: 600; line-height: 1.1; }
+/* 团队简介 / 团队成员 / 团队成果三个栏目标题单独缩小，成员详情页维持原字号 */
+body[data-page="about"] .page-head h1,
+body[data-page="members"] .page-head h1,
+body[data-page="publications"] .page-head h1 { font-size: clamp(1.1rem, 2.4vw, 1.5rem); }
 html[lang^="en"] .page-head h1 { font-family: var(--serif-en); font-weight: 400; letter-spacing: 0.01em; }
 .page-head::after { content: ""; display: block; width: 3.2rem; height: 2px; background: var(--gold); margin-top: 1rem; }
 /* 成员页：金线宽度与标题文字等宽（包一层 inline-block，伪元素挂在包容器上取 100%） */
