@@ -452,7 +452,7 @@ html:not([lang^="en"]) .mini-title {
   background: radial-gradient(ellipse 70% 22% at 50% 0%, var(--hero-tint), transparent 78%);
 }
 .page-head { margin-bottom: clamp(2.2rem, 5vh, 3.4rem); }
-.page-head h1 { font-family: var(--serif-zh); font-size: clamp(1.85rem, 3.8vw, 2.5rem); letter-spacing: 0.12em; font-weight: 600; line-height: 1.1; }
+.page-head h1 { font-family: var(--serif-zh); font-size: clamp(1.65rem, 3.35vw, 2.2rem); letter-spacing: 0.12em; font-weight: 600; line-height: 1.1; }
 html[lang^="en"] .page-head h1 { font-family: var(--serif-en); font-weight: 400; letter-spacing: 0.01em; }
 .page-head::after { content: ""; display: block; width: 3.2rem; height: 2px; background: var(--gold); margin-top: 1rem; }
 /* 成员页：金线宽度与标题文字等宽（包一层 inline-block，伪元素挂在包容器上取 100%） */
