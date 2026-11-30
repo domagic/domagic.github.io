@@ -56,16 +56,14 @@
     }
   }
 
-  // ===== 多语种配置（可编辑：增删语言只改这里，前端按 base 取文案再按地区做轻量转换）=====
+  // ===== 多语种配置（可编辑：增删语言只改这里，前端按 base 取文案，繁体再做简→繁转换）=====
   // 站点内容权威源仍是 content/*.{zh,en}.md 与 team.json 的 zh/en 双语；
-  // zh-TW 由 zh 文案做简→繁转换，en-GB 由 en 文案做美式→英式拼写转换，en-US 保持原样。
-  // 若要为某地区写独立文案，可给 LOCALES 项加 "overlay" 字段并在 localeText() 中接入。
+  // zh-TW 由 zh 文案做简→繁转换；英文不再区分地区，统一使用 en 原始文案。
   var DEFAULT_LOCALE = 'zh-CN'
   var LOCALES = [
     { code: 'zh-CN', label: '简体中文', base: 'zh' },
     { code: 'zh-TW', label: '繁體中文', base: 'zh' },
-    { code: 'en-GB', label: 'English (UK)', base: 'en' },
-    { code: 'en-US', label: 'English (US)', base: 'en' }
+    { code: 'en-US', label: 'English', base: 'en' }
   ]
   var LOCALE_CODES = LOCALES.map(function (l) { return l.code })
   function localeInfo(code) {
@@ -90,17 +88,6 @@
     '状':'狀','态':'態','环':'環','镜':'鏡','层':'層','叠':'疊','骤':'驟','离':'離','闭':'閉','启':'啟','动':'動',
     '静':'靜','缘':'緣','细':'細','节':'節','约':'約','归':'歸','纳':'納','释':'釋','汇':'匯','聚':'聚','领':'領'
   }
-  // 美式→英式拼写（仅整词匹配，保留首字母大小写）。
-  var EN_GB_MAP = {
-    'color':'colour','colors':'colours','organize':'organise','organizes':'organises','organized':'organised',
-    'organization':'organisation','organizations':'organisations','recognize':'recognise','recognized':'recognised',
-    'analyze':'analyse','analyzed':'analysed','analysis':'analysis','center':'centre','centers':'centres',
-    'behavior':'behaviour','favorite':'favourite','modeling':'modelling','labeled':'labelled','traveling':'travelling',
-    'catalog':'catalogue','defense':'defence','license':'licence','program':'programme','canceled':'cancelled',
-    'realize':'realise','optimize':'optimise','optimized':'optimised','summarize':'summarise','emphasize':'emphasise',
-    'generalize':'generalise','localize':'localise','visualize':'visualise','prioritize':'prioritise'
-  }
-
   // 主题切换图标：内联 SVG，零外部依赖，可在此统一替换（后期换图标只改这里）。
   // 当前暗色→显示太阳（点按切亮）；当前亮色→显示月亮（点按切暗）。
   var THEME_ICONS = {
@@ -154,9 +141,9 @@
   function getLang() {
     var v = null
     try { v = localStorage.getItem(KEY) } catch (e) {}
-    if (LOCALE_CODES.indexOf(v) >= 0) return v   // 新格式：zh-CN / zh-TW / en-GB / en-US
+    if (LOCALE_CODES.indexOf(v) >= 0) return v   // zh-CN / zh-TW / en-US
     if (v === 'zh') return 'zh-CN'               // 兼容旧版两语言存储值
-    if (v === 'en') return 'en-US'
+    if (v === 'en' || v === 'en-GB') return 'en-US' // 旧版英式选项并入统一英文
     return DEFAULT_LOCALE
   }
   function setLang(l) {
@@ -182,15 +169,13 @@
   // 地区变体落地：只改文本节点，不动标签与属性；脚本/样式/文本域/SVG 字标跳过。
   // 每次 render 都会先按 base 文案重设文本，再跑本函数，因此不会重复叠加转换。
   function applyVariant(root, locale) {
-    if (locale !== 'zh-TW' && locale !== 'en-GB') return
+    if (locale !== 'zh-TW') return
     if (!document.createTreeWalker || !window.NodeFilter) return
-    var isZh = locale === 'zh-TW'
-    var map = isZh ? ZH_HANT_MAP : EN_GB_MAP
-    var keys = Object.keys(map)
+    var keys = Object.keys(ZH_HANT_MAP)
     if (!keys.length) return
-    var pattern = isZh ? '[' + keys.join('') + ']' : '\\b(' + keys.join('|') + ')\\b'
-    var reTest = new RegExp(pattern, isZh ? '' : 'i')   // 检测用非全局，避免 lastIndex 推进漏节点
-    var reReplace = new RegExp(pattern, isZh ? 'g' : 'gi') // 替换用全局，确保整段文本全部转换
+    var pattern = '[' + keys.join('') + ']'
+    var reTest = new RegExp(pattern)              // 检测用非全局，避免 lastIndex 推进漏节点
+    var reReplace = new RegExp(pattern, 'g')      // 替换用全局，确保整段文本全部转换
     var targets = []
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false)
     while (walker.nextNode()) {
@@ -202,16 +187,7 @@
       if (reTest.test(n.nodeValue)) targets.push(n)
     }
     for (var i = 0; i < targets.length; i++) {
-      var s = targets[i].nodeValue
-      if (isZh) {
-        targets[i].nodeValue = s.replace(reReplace, function (ch) { return map[ch] || ch })
-      } else {
-        targets[i].nodeValue = s.replace(reReplace, function (w) {
-          var rep = map[w.toLowerCase()]
-          if (!rep) return w
-          return w.charAt(0) === w.charAt(0).toUpperCase() ? rep.charAt(0).toUpperCase() + rep.slice(1) : rep
-        })
-      }
+      targets[i].nodeValue = targets[i].nodeValue.replace(reReplace, function (ch) { return ZH_HANT_MAP[ch] || ch })
     }
   }
 
