@@ -466,6 +466,13 @@ html[lang^="en"] .page-head h1 { font-family: var(--serif-en); font-weight: 400;
 /* 英文衬线字体的行盒下方留白比中文多，单独收紧金线间距以与中文视觉一致 */
 html[lang^="en"] .page-head::after,
 html[lang^="en"] .page-head-title::after { margin-top: 0.5rem; }
+/* 团队简介 / 团队成员 / 团队成果：收紧标题与金线的垂直间距 */
+body[data-page="about"] .page-head-title::after,
+body[data-page="members"] .page-head-title::after,
+body[data-page="publications"] .page-head-title::after { margin-top: 0.45rem; }
+html[lang^="en"] body[data-page="about"] .page-head-title::after,
+html[lang^="en"] body[data-page="members"] .page-head-title::after,
+html[lang^="en"] body[data-page="publications"] .page-head-title::after { margin-top: 0.25rem; }
 .page-sub { margin-top: 1.1rem; color: var(--text-soft); font-size: 0.98rem; max-width: 60ch; }
 .prose { max-width: 100%; }
 .prose p { margin-bottom: 1.15em; }
