@@ -294,6 +294,90 @@
       "bytes": 16962,
       "mime": "image/webp",
       "urlPath": "/magic/media/blog/sample-variance-n-minus-one/figure-02.webp"
+    },
+    {
+      "relPath": "covers/ai-assistant-in-online-shopping.webp",
+      "sha256": "429481c24631c956b832d8759ad610e7169eb0c255fd50d48ce6e556aa6cb481",
+      "bytes": 13092,
+      "mime": "image/webp",
+      "urlPath": "/magic/media/covers/ai-assistant-in-online-shopping.webp"
+    },
+    {
+      "relPath": "covers/derivative-not-hard.webp",
+      "sha256": "376104d561a0f1308e70eed50cb843ad54a90520f85c106f9eeeb8c80822fb8f",
+      "bytes": 6548,
+      "mime": "image/webp",
+      "urlPath": "/magic/media/covers/derivative-not-hard.webp"
+    },
+    {
+      "relPath": "covers/effects-of-social-solicitation.webp",
+      "sha256": "2cb95af15727018e4f1064c183d5f86fd5e563d5d2af0b8c534522b842d3d6cf",
+      "bytes": 15780,
+      "mime": "image/webp",
+      "urlPath": "/magic/media/covers/effects-of-social-solicitation.webp"
+    },
+    {
+      "relPath": "covers/fibonacci-sequence-golden-ratio-phyllotaxis.webp",
+      "sha256": "2eafc896c35c252fae664157497f19954641b3b06755b900288e61d8b38d7d04",
+      "bytes": 9270,
+      "mime": "image/webp",
+      "urlPath": "/magic/media/covers/fibonacci-sequence-golden-ratio-phyllotaxis.webp"
+    },
+    {
+      "relPath": "covers/grounded-product-understanding.webp",
+      "sha256": "6b8dd098aef2e3fa0021e7d55ed28e9a679b274ad46b7d2575970e1c8c7fd5ad",
+      "bytes": 8990,
+      "mime": "image/webp",
+      "urlPath": "/magic/media/covers/grounded-product-understanding.webp"
+    },
+    {
+      "relPath": "covers/is-livestream-shopping-conceptually-new.webp",
+      "sha256": "8cce3611c0e3d31d4a61fb64fdf29f7322b3f5f0fef7ae719208bc8fe6df3ad9",
+      "bytes": 12122,
+      "mime": "image/webp",
+      "urlPath": "/magic/media/covers/is-livestream-shopping-conceptually-new.webp"
+    },
+    {
+      "relPath": "covers/kuailive-m3.webp",
+      "sha256": "f1fe03da8717d072de1eb1c140aaadc87b379d68d73fa4bca194db99be07667a",
+      "bytes": 16972,
+      "mime": "image/webp",
+      "urlPath": "/magic/media/covers/kuailive-m3.webp"
+    },
+    {
+      "relPath": "covers/live-streaming-channel-recommendation.webp",
+      "sha256": "8c1b02b6b6ea0240c964e73a51bde695ec11770f719a02add9d58ec314733faa",
+      "bytes": 11296,
+      "mime": "image/webp",
+      "urlPath": "/magic/media/covers/live-streaming-channel-recommendation.webp"
+    },
+    {
+      "relPath": "covers/live-streaming-research-primer.webp",
+      "sha256": "b9fa3716b987a582a190d89a7225734608ce649487058f30c1374bcb05611c43",
+      "bytes": 10934,
+      "mime": "image/webp",
+      "urlPath": "/magic/media/covers/live-streaming-research-primer.webp"
+    },
+    {
+      "relPath": "covers/room-matters.webp",
+      "sha256": "e1d7d58c07c578af7ece1b5234993763ff9055f89fd860aad0b6d226a2836ed6",
+      "bytes": 17274,
+      "mime": "image/webp",
+      "urlPath": "/magic/media/covers/room-matters.webp"
+    },
+    {
+      "relPath": "covers/sample-variance-n-minus-one.webp",
+      "sha256": "6df3c49a96145ee698c8c3ecb23ec2351fa5421ec8e2d08fc9816a189b9b0ef1",
+      "bytes": 4644,
+      "mime": "image/webp",
+      "urlPath": "/magic/media/covers/sample-variance-n-minus-one.webp"
+    },
+    {
+      "relPath": "covers/virtual-influencer-marketing.webp",
+      "sha256": "d4760facc7cecc95d66460d50aac08e84657f4e10a27be90e4eb22cf70fe3563",
+      "bytes": 7392,
+      "mime": "image/webp",
+      "urlPath": "/magic/media/covers/virtual-influencer-marketing.webp"
     }
   ]
 }
