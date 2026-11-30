@@ -261,6 +261,8 @@ html[lang^="en"] .lang-toggle { font-family: var(--serif-en); }
   min-height: calc(100vh - var(--head-h) - 1px); min-height: calc(100svh - var(--head-h) - 1px);
   padding-block: clamp(2.5rem, 9vh, 6.5rem);
 }
+/* 让口号字号可以按左侧文字栏实际宽度收缩，而不是被右侧星轨/对联挤到换行 */
+.hero-main { container-type: inline-size; }
 .eyebrow {
   color: var(--gold-light); font-size: 1.45rem; letter-spacing: 0.34em;
   text-transform: uppercase; margin-bottom: 1.7rem; font-family: var(--serif-en);
@@ -289,8 +291,12 @@ html[lang^="en"] .team-name {
   font-family: var(--serif-zh); font-size: clamp(1.35rem, 2.6vw, 2.05rem);
   line-height: 1.8; letter-spacing: 0.05em; color: var(--text);
 }
-/* 中文口号：按数据源里的换行符断成两句、各自左对齐（第一行「面向真实世界的科学问题」，第二行「以求真为志，以协作为径。」） */
-html:not([lang^="en"]) .mission-lg { white-space: pre-line; }
+/* 中文口号：数据源里的换行符固定断成两句；white-space: pre 保留换行且禁止任一句换行，
+   font-size 再按所在文字栏宽度收缩，右侧星轨/对联如何变化都始终两行、每行单行。 */
+html:not([lang^="en"]) .mission-lg {
+  white-space: pre;
+  font-size: min(clamp(1.35rem, 2.6vw, 2.05rem), 7.4cqw);
+}
 html[lang^="en"] .mission-lg { font-family: var(--serif-en); font-size: clamp(1.15rem, 2.1vw, 1.6rem); line-height: 1.65; letter-spacing: 0.01em; max-width: 30em; }
 .hero-cta { margin-top: 2.6rem; display: flex; gap: 1rem; flex-wrap: wrap; }
 .btn {
@@ -838,7 +844,12 @@ html:not([lang^="en"]) .foot-visits { font-family: var(--serif-zh); }
   .head-btns { margin-left: auto; }
   .hero-in { grid-template-columns: 1fr; min-height: auto; gap: 2.6rem; }
   .moon { width: 300px; height: 300px; top: -100px; right: -60px; }
-  .mission-lg { font-size: clamp(1.2rem, 5vw, 1.5rem); max-width: none; }
+  .mission-lg { max-width: none; }
+  html:not([lang^="en"]) .mission-lg {
+    white-space: pre;
+    font-size: min(clamp(1.2rem, 5vw, 1.5rem), 7.4cqw);
+  }
+  html[lang^="en"] .mission-lg { font-size: clamp(1.2rem, 5vw, 1.5rem); }
   .couplet-col { align-items: flex-start; }
   .couplet, html[lang^="en"] .couplet {
     writing-mode: horizontal-tb; text-orientation: mixed; flex-direction: column;
