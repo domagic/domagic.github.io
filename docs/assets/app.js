@@ -337,7 +337,7 @@
       var photo = memberPhoto(m, vis)
       // 三层立体结构：底层底座 / 中层圆盘 / 表层图标；hover 时逐层上浮，形成底层→表层 3D 效果。
       var topInner = photo
-        ? '<img class="orb-photo" src="' + esc(photo) + '" alt="">'
+        ? '<img class="orb-photo" src="' + esc(photo) + '" alt="" loading="lazy" decoding="async">'
         : '<span class="orb-glyph" aria-hidden="true">' + glyph + '</span>' +
           '<span class="orb-initial" aria-hidden="true">' + esc(sealChar(m, lang)) + '</span>'
       // 图标下方标注成员姓名（当前界面语言）；点击整张卡片进入 member.html?id=... 看详情。
@@ -450,7 +450,7 @@
     var alt = esc(member.name[lang === 'zh' ? 'en' : 'zh'])
     var visuals = (D.team && D.team.memberVisuals) || {}
     var photo = memberPhoto(member, visuals[id] || {})
-    var photoHtml = photo ? '<img class="member-detail-photo" src="' + esc(photo) + '" alt="' + name + '">' : ''
+    var photoHtml = photo ? '<img class="member-detail-photo" src="' + esc(photo) + '" alt="' + name + '" fetchpriority="high" decoding="async">' : ''
     el.innerHTML =
       '<p class="member-back"><a href="members.html">← ' + esc(t(lang, 'member.back')) + '</a></p>' +
       '<div class="member-detail-head">' + photoHtml + '<div class="member-detail-id">' +
