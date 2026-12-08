@@ -37,6 +37,34 @@
       "urlPath": "/media/academic/2021-MISQ-IS-delegation/figure-05.png"
     },
     {
+      "relPath": "academic/assets/2023-TOIS-Bias-and-debias/figure-01.png",
+      "sha256": "a61dee0f5228b5cd08e2945fe10b24a8e125ed2ffb965a489f22f05296d43420",
+      "bytes": 281553,
+      "mime": "image/png",
+      "urlPath": "/media/academic/2023-TOIS-Bias-and-debias/figure-01.png"
+    },
+    {
+      "relPath": "academic/assets/2023-TOIS-Bias-and-debias/figure-02.png",
+      "sha256": "d09652b91f70682d9b3c79664de58c7c56975f20c55f0fd3aa9ac3368308deb8",
+      "bytes": 127456,
+      "mime": "image/png",
+      "urlPath": "/media/academic/2023-TOIS-Bias-and-debias/figure-02.png"
+    },
+    {
+      "relPath": "academic/assets/2023-TOIS-Bias-and-debias/figure-03.png",
+      "sha256": "e8c1cb6774f9df8462b1c984a72fb67795e37d41d91a2db7f5e7210046fb6535",
+      "bytes": 64673,
+      "mime": "image/png",
+      "urlPath": "/media/academic/2023-TOIS-Bias-and-debias/figure-03.png"
+    },
+    {
+      "relPath": "academic/assets/2023-TOIS-Bias-and-debias/figure-04.png",
+      "sha256": "39dfee2600ab814833e13075ceeacc9b6f6f358f451375a704ee2301566a743a",
+      "bytes": 71402,
+      "mime": "image/png",
+      "urlPath": "/media/academic/2023-TOIS-Bias-and-debias/figure-04.png"
+    },
+    {
       "relPath": "academic/assets/2024-DSS-Live-Streaming-Channel-Recommendation/figure-01.png",
       "sha256": "cb5711a30ff29d7292f37b995c9081de4dfe97b0cbe90e882e8ab5e038028f9c",
       "bytes": 97388,
