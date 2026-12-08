@@ -100,6 +100,13 @@ watch(
   margin: 0.35rem 0;
 }
 
+/* 参考文献条目：左顶格、两端对齐（含 DOI/arXiv 外链者，避免误伤其他结尾段落） */
+.markdown h2:last-of-type ~ p:has(a[href*="doi.org"], a[href*="arxiv.org"]) {
+  text-indent: 0;
+  padding-left: 0;
+  text-align: justify;
+}
+
 .markdown blockquote {
   margin: 1.6rem 0;
   padding: 1rem 1.4rem;
