@@ -2,6 +2,41 @@
   "schema": "domagic-site-media/v1",
   "assets": [
     {
+      "relPath": "academic/assets/2021-MISQ-IS-delegation/figure-01.png",
+      "sha256": "ca106454176a6102d1b28911805e7862139f4602da2279cbeada37b9021025c2",
+      "bytes": 86957,
+      "mime": "image/png",
+      "urlPath": "/media/academic/2021-MISQ-IS-delegation/figure-01.png"
+    },
+    {
+      "relPath": "academic/assets/2021-MISQ-IS-delegation/figure-02.png",
+      "sha256": "ed8b389bbee7dd7884dde5c67cdc5e4771bacf942d77d56d4c2c862dd4399dee",
+      "bytes": 45222,
+      "mime": "image/png",
+      "urlPath": "/media/academic/2021-MISQ-IS-delegation/figure-02.png"
+    },
+    {
+      "relPath": "academic/assets/2021-MISQ-IS-delegation/figure-03.png",
+      "sha256": "ce13258202191f9e56c5f7e9cdb0d949228749ae29203c52722b95429d5a1c25",
+      "bytes": 134209,
+      "mime": "image/png",
+      "urlPath": "/media/academic/2021-MISQ-IS-delegation/figure-03.png"
+    },
+    {
+      "relPath": "academic/assets/2021-MISQ-IS-delegation/figure-04.png",
+      "sha256": "7045f1ecb1a4d67f4da5aa47dbc382f670d2a93835c17f3321100cc02d02a1e5",
+      "bytes": 193234,
+      "mime": "image/png",
+      "urlPath": "/media/academic/2021-MISQ-IS-delegation/figure-04.png"
+    },
+    {
+      "relPath": "academic/assets/2021-MISQ-IS-delegation/figure-05.png",
+      "sha256": "f890f48dd166f8df0c88f93596297dad7c90ac5b27bc77afb5f6fd9f7fe0ef42",
+      "bytes": 187609,
+      "mime": "image/png",
+      "urlPath": "/media/academic/2021-MISQ-IS-delegation/figure-05.png"
+    },
+    {
       "relPath": "academic/assets/2024-DSS-Live-Streaming-Channel-Recommendation/figure-01.png",
       "sha256": "cb5711a30ff29d7292f37b995c9081de4dfe97b0cbe90e882e8ab5e038028f9c",
       "bytes": 97388,
