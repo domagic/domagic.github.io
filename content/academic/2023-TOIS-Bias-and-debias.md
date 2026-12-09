@@ -16,18 +16,13 @@ year: 2023
 
 **表 1　论文基本信息**
 
-<table style="border-collapse:collapse;border:0;border-top:2px solid currentColor;border-bottom:2px solid currentColor">
-<thead>
-<tr><th scope="col" style="border:0;border-bottom:1px solid currentColor;text-align:left;padding:0.35em 0.6em">项目</th><th scope="col" style="border:0;border-bottom:1px solid currentColor;text-align:left;padding:0.35em 0.6em">内容</th></tr>
-</thead>
-<tbody>
-<tr><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">原题</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">Bias and debias in recommender system: A survey and future directions</td></tr>
-<tr><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">作者</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">Jiawei Chen, Hande Dong, Xiang Wang, Fuli Feng, Meng Wang, Xiangnan He</td></tr>
-<tr><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">发表</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">ACM Transactions on Information Systems, 41(3), Article 67 (February 2023)</td></tr>
-<tr><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">CCS Concepts</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">Information systems → Recommender systems</td></tr>
-<tr><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">DOI</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em"><a href="https://doi.org/10.1145/3564284">10.1145/3564284</a></td></tr>
-</tbody>
-</table>
+| 项目 | 内容 |
+|---|---|
+| 原题 | Bias and debias in recommender system: A survey and future directions |
+| 作者 | Jiawei Chen, Hande Dong, Xiang Wang, Fuli Feng, Meng Wang, Xiangnan He |
+| 发表 | ACM Transactions on Information Systems, 41(3), Article 67 (February 2023) |
+| CCS Concepts | Information systems → Recommender systems |
+| DOI | [10.1145/3564284](https://doi.org/10.1145/3564284) |
 
 ![图 1　ACM 出版版论文首页](assets/2023-TOIS-Bias-and-debias/figure-01.png)
 
@@ -65,20 +60,15 @@ year: 2023
 
 **表 2　推荐系统的七类偏差及对应的分析入口**
 
-<table style="border-collapse:collapse;border:0;border-top:2px solid currentColor;border-bottom:2px solid currentColor">
-<thead>
-<tr><th scope="col" style="border:0;border-bottom:1px solid currentColor;text-align:left;padding:0.35em 0.6em">环节</th><th scope="col" style="border:0;border-bottom:1px solid currentColor;text-align:left;padding:0.35em 0.6em">类型</th><th scope="col" style="border:0;border-bottom:1px solid currentColor;text-align:left;padding:0.35em 0.6em">产生机制与分析入口</th></tr>
-</thead>
-<tbody>
-<tr><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">用户 → 数据</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">选择偏差（Selection Bias）</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">用户自主选择给哪些项目评分。若评分意愿依赖评分本身，已提交的评分会偏离目标总体。可以考察缺失机制、估计评分被记录的概率，或对缺失部分插补。</td></tr>
-<tr><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">用户 → 数据</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">曝光偏差（Exposure Bias）</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">用户只能接触到部分项目。未发生点击可能源于未曝光，也可能源于曝光后缺乏兴趣。可以使用曝光日志，或显式建模曝光机制。</td></tr>
-<tr><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">用户 → 数据</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">从众偏差（Conformity Bias）</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">公开评分、评论或热度影响用户的判断。可以借助社会信号的变化，区分用户原有偏好与社会影响。</td></tr>
-<tr><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">用户 → 数据</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">位置偏差（Position Bias）</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">靠前位置既可能增加被查看的机会，也可能因用户信任排序而提高点击意愿。可以通过位置变化估计展示效应，或对查看与信任分别建模。</td></tr>
-<tr><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">数据 → 模型</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">归纳偏置（Inductive Bias）</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">模型用结构或学习规则约束如何从历史推广到未知实例。应当结合任务判断这一约束何时有利于泛化，以及对哪些预测有影响。</td></tr>
-<tr><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">模型 → 用户</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">流行度偏差（Popularity Bias）</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">与给定参照相比，系统对热门内容给予过多推荐机会。可以比较不同流行度区间的曝光份额，并在排序目标中控制热门内容的集中程度。</td></tr>
-<tr><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">模型 → 用户</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">不公平（Unfairness）</td><td style="border:0;text-align:left;vertical-align:top;padding:0.35em 0.6em">推荐在对待用户群体、内容提供者或个体时出现系统性差异。应先明确受影响的对象、公平准则及比较条件，再选择数据重加权、正则化等方法。</td></tr>
-</tbody>
-</table>
+| 环节 | 类型 | 产生机制与分析入口 |
+|---|---|---|
+| 用户 → 数据 | 选择偏差（Selection Bias） | 用户自主选择给哪些项目评分。若评分意愿依赖评分本身，已提交的评分会偏离目标总体。可以考察缺失机制、估计评分被记录的概率，或对缺失部分插补。 |
+| 用户 → 数据 | 曝光偏差（Exposure Bias） | 用户只能接触到部分项目。未发生点击可能源于未曝光，也可能源于曝光后缺乏兴趣。可以使用曝光日志，或显式建模曝光机制。 |
+| 用户 → 数据 | 从众偏差（Conformity Bias） | 公开评分、评论或热度影响用户的判断。可以借助社会信号的变化，区分用户原有偏好与社会影响。 |
+| 用户 → 数据 | 位置偏差（Position Bias） | 靠前位置既可能增加被查看的机会，也可能因用户信任排序而提高点击意愿。可以通过位置变化估计展示效应，或对查看与信任分别建模。 |
+| 数据 → 模型 | 归纳偏置（Inductive Bias） | 模型用结构或学习规则约束如何从历史推广到未知实例。应当结合任务判断这一约束何时有利于泛化，以及对哪些预测有影响。 |
+| 模型 → 用户 | 流行度偏差（Popularity Bias） | 与给定参照相比，系统对热门内容给予过多推荐机会。可以比较不同流行度区间的曝光份额，并在排序目标中控制热门内容的集中程度。 |
+| 模型 → 用户 | 不公平（Unfairness） | 推荐在对待用户群体、内容提供者或个体时出现系统性差异。应先明确受影响的对象、公平准则及比较条件，再选择数据重加权、正则化等方法。 |
 
 ## 四、快速阅读：怎样把偏差机制与去偏方法对应起来
 
@@ -100,7 +90,7 @@ year: 2023
 
 流行度偏差需要参照。热门主播的内容可能确实更符合部分观众的偏好。研究者可以先定义参照分布，例如各用户历史上的流行度偏好，或在相近相关性与开播条件下不同主播的展示份额，再判断热门项目是否被过度推荐。相应方法包括在排序损失中加入正则化（Regularization）、用对抗学习（Adversarial Learning）约束表示，或用因果建模（Causal Modeling）分解流行度与用户兴趣对行为的影响。
 
-公平性的对象可以是用户，也可以是内容提供者。用户侧公平（User-side Fairness）可关注不同群体获得相关结果的机会。提供者侧公平（Provider-side Fairness）可关注条件相近的主播能否获得相当的可见度。对于这一问题，模型重加权或排序约束改变的是机会如何分配，评价指标也应直接反映这一目标。
+公平性的对象可以是用户，也可以是内容提供者。用户侧公平性（User-side Fairness）可关注不同用户群体获得与其需求相关的推荐结果的机会。内容提供方公平性（Provider-side Fairness）可关注条件相近的主播能否获得相当的可见度。对于这一问题，模型重加权或排序约束改变的是机会如何分配，评价指标也应直接反映这一目标。
 
 ## 五、核心结论与直播研究中的应用
 
@@ -135,7 +125,7 @@ year: 2023
 3. **从众偏差｜图 3(c)。** $U$ 和 $I$ 除了直接影响 $R$，也可经由公众意见 $P$ 影响 $R$。例如，由于社区关系或内容类型不同，用户接触到的评价可能不同。即使研究者能收集每位用户的反馈，反馈本身仍可能包含社会影响。若目标是预测当前界面中的反应，公众意见可以是相关预测信息。若目标是估计不显示公众意见时的反应，需明确相应的干预条件。
 4. **位置偏差｜图 3(d)。** 位置 $Q$ 同时经过 $Q\to E\to S$ 和 $Q\to R\to S$ 作用于观测。前一条对应前排内容更容易被查看，后一条对应用户看到内容后，仍可能因为其所在位置而改变判断。旧策略又会根据用户和项目分配位置。直接比较首位与末位的点击率时，位置效应因而与策略原有的相关性判断混在一起。
 
-### 6.2 风险估计与逆倾向得分
+### 6.2 风险估计与逆倾向加权
 
 设模型 $f_\theta$ 根据用户 $U$ 和项目 $I$ 预测反馈。损失函数 $\ell$ 衡量预测与反馈 $R$ 的差距。以目标分布 $p_E$ 为准，目标风险（Target Risk）写为
 
@@ -149,7 +139,7 @@ $$
 
 实际训练按历史观测分布 $p_T$ 取样。即使用同一个损失函数，两个分布赋予不同用户、项目和反馈的权重也可能不同。综述用用户与项目等权的评分评估解释这种差异。对于直播，谁在何时具备接收推荐的条件，以及哪些房间当时在线，应进入目标集合的定义。
 
-以给定目标集合中 $N$ 个等权用户－项目对为例，令 $\ell_j$ 为第 $j$ 对在固定模型下的损失，$S_j$ 表示能否观测到该损失，$\pi_j=\Pr(S_j=1)$ 是其观测倾向。逆倾向得分估计（Inverse Propensity Scoring, IPS）为
+以给定目标集合中 $N$ 个等权用户－项目对为例，令 $\ell_j$ 为第 $j$ 对在固定模型下的损失，$S_j$ 表示能否观测到该损失，$\pi_j=\Pr(S_j=1)$ 是其观测概率。逆倾向加权估计（Inverse Propensity Score, IPS）为
 
 $$
 \widehat L_{\mathrm{IPS}}
@@ -165,7 +155,7 @@ $$
 
 ### 6.3 双重稳健估计如何校正插补误差
 
-以 Wang 等人（2019）的评分预测误差估计为例，令 $\widehat\ell_j$ 为插补模型对第 $j$ 个预测误差给出的估计，$\widehat\pi_j$ 为估计的观测倾向。双重稳健估计量可写为
+以 Wang 等人（2019）的评分预测误差估计为例，令 $\widehat\ell_j$ 为插补模型对第 $j$ 个预测误差给出的估计，$\widehat\pi_j$ 为估计的观测概率。双重稳健估计量可写为
 
 $$
 \widehat L_{\mathrm{DR}}
@@ -199,7 +189,7 @@ $$
 
 ### 6.4 用点击模型解释位置效应
 
-基于位置的模型（Position-Based Model, PBM）用两个事件描述点击。设 $C=1$ 表示点击，$A=1$ 表示用户实际查看了条目，$q$ 是条目位置。若点击以查看为前提，查看概率只由位置决定，并且在给定用户和项目后位置不再影响查看后的点击概率，则有
+基于位置的模型（Position-Based Model, PBM）用两个事件描述点击。设 $C=1$ 表示点击，$A=1$ 表示用户实际查看（Examination）了条目，$q$ 是条目位置。若点击以查看为前提，查看概率只由位置决定，并且在给定用户和项目后位置不再影响查看后的点击概率，则有
 
 $$
 \Pr(C=1\mid u,i,q)
@@ -226,5 +216,3 @@ $$
 ## 七、参考文献
 
 1. Chen, J., Dong, H., Wang, X., Feng, F., Wang, M., & He, X. (2023). Bias and debias in recommender system: A survey and future directions. *ACM Transactions on Information Systems, 41*(3), Article 67, 1–39. [https://doi.org/10.1145/3564284](https://doi.org/10.1145/3564284)
-2. Wang, X., Zhang, R., Sun, Y., & Qi, J. (2019). Doubly robust joint learning for recommendation on data missing not at random. In *Proceedings of the 36th International Conference on Machine Learning*, PMLR 97, 6638–6647. [PMLR](https://proceedings.mlr.press/v97/wang19n.html)
-3. Marlin, B. M., Zemel, R. S., Roweis, S., & Slaney, M. (2007). Collaborative filtering and the missing at random assumption. In *Proceedings of the Twenty-Third Conference on Uncertainty in Artificial Intelligence*, 267–275.
