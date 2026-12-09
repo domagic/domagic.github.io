@@ -188,8 +188,7 @@ export function useI18n(): I18n {
     setLocale: store.setLocale,
     locales: [
       { code: 'zh-CN', label: '简体中文' },
-      { code: 'en-GB', label: 'English (UK)' },
-      { code: 'en-US', label: 'English (US)' },
+      { code: 'en-GB', label: 'English' },
     ],
   }
 }

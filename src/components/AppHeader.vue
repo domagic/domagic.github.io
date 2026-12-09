@@ -83,7 +83,7 @@ function closeMenu() {
               :key="l.code"
               type="button"
               class="header__lang-option"
-              :class="{ 'is-active': locale === l.code }"
+              :class="{ 'is-active': l.code === 'zh-CN' ? locale === 'zh-CN' : isEn }"
               role="menuitem"
               :lang="l.code"
               :aria-current="locale === l.code ? 'true' : undefined"
@@ -144,7 +144,7 @@ function closeMenu() {
           :key="l.code"
           type="button"
           class="header__mobile-lang-btn"
-          :class="{ 'is-active': locale === l.code }"
+          :class="{ 'is-active': l.code === 'zh-CN' ? locale === 'zh-CN' : isEn }"
           :lang="l.code"
           @click="chooseLocale(l.code)"
         >{{ l.label }}</button>
