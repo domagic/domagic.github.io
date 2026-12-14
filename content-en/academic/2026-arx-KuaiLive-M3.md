@@ -12,202 +12,228 @@ venue: arXiv preprint
 year: 2026
 ---
 
-**Table 1 Basic paper information**
+# KuaiLive-M3: A multi-modal, multi-domain, and multi-feedback dataset for live streaming recommendation
 
-| Item | Content |
+**Table 1. Publication details**
+
+| Field | Content |
 |---|---|
-| Original title | KuaiLive-M3: A multi-modal, multi-domain, and multi-feedback dataset for live streaming recommendation |
+| Title | KuaiLive-M3: A multi-modal, multi-domain, and multi-feedback dataset for live streaming recommendation |
 | Authors | Ke Guo, Changle Qu, Jiayaqi Cheng, Xiao Zhang, Shijun Wang, Xiaoyu Zhang, Xueliang Wang, Le Zhang, Lantao Hu, and Jun Xu |
-| Publication | arXiv preprint, arXiv:2607.24862v1 [cs.IR] |
-| Version date | 26 July 2026 |
+| Publication | arXiv preprint, arXiv:2607.24862v2 [cs.IR] |
+| Revision | 3 December 2026 |
+| Conference | Accepted at KDD 2027 |
+| ACM DOI | [10.1145/3862868.3871538](https://doi.org/10.1145/3862868.3871538) |
 | Keywords | Dataset, Live Streaming, Cross-Domain Recommendation |
 | Project | [KuaiLive-M3](https://imgkkk574.github.io/KuaiLive-M3/) |
 | Code | [KuaiLive-M3](https://github.com/imgkkk574/KuaiLive-M3) |
 
-![Figure 1 First page of the arXiv preprint](assets/2026-arx-KuaiLive-M3/figure-01.png)
+![Figure 1. First page of the arXiv v2 paper](assets/2026-arx-KuaiLive-M3/figure-01.png)
 
-**Figure 1 First page of the arXiv preprint (title, authors and affiliations)**
+**Figure 1. First page of the arXiv v2 paper**
 
-## 1. Research phenomenon: Why are playback logs insufficient to describe live streaming recommendation?
+## 1. Research phenomenon
 
-The objects of live streaming (Live Streaming) recommendation change over time. The same live stream may first introduce a product and then move on to a live demonstration. Although two viewers may have clicked into the same live room, they may have entered at different times and seen completely different content. If the data only records 'someone watched a certain live stream', it is difficult for researchers to link viewer behaviour to the images, sounds or topics of the moment.
+A viewer enters a stream during a product demonstration, while another enters the same room during questions and answers. A room ID alone does not capture the content available when each viewer had to decide whether to stay. Viewing histories also span domains. A short video may introduce a viewer to a future streamer, while a video from a different creator may reveal interest in a topic. Finally, watching a stream and asking to see the streamer again measure different things. The first is observed behavior under the platform's exposure and interface. The second is a stated preference about future recommendations.
 
-Interest in live streams can also arise from short videos (Short Video). For example, a viewer may first watch a creator's short videos and later enter their live room when they go on air, or may be attracted by similar content made by another creator. Historical behaviour in short videos, shared creator identities across the two domains and content similarity each provide cues that can be used for live streaming recommendation.
+## 2. Research questions
 
-Watching, liking and commenting are implicit feedback (Implicit Feedback). They record actual behaviour but can only indirectly express whether the viewer wants to watch again next time. After the same viewing session, a viewer may want the streamer to be recommended every time they go on air, may only want to see them occasionally, or may even wish to stop receiving recommendations. Asking viewers directly about their wishes yields questionnaire-based explicit feedback (Questionnaire-based Explicit Feedback). Therefore, a dataset capable of supporting live streaming recommendation research needs to answer three questions at once: what the viewer **saw at the time**, what they had **watched previously in other content contexts**, and what preferences they **expressed themselves**.
+KuaiLive-M3 asks how one dataset can support three tests. Does short-video history improve streamer recommendation? Can the model predict the engagement of the next livestream segment using only observed content? Does a viewer's stated recommendation-frequency preference improve streamer ranking when combined with play histories? The units differ: a target streamer for the first and third tests and the next retained segment of a session for the second.
 
-## 2. Research question: How can a single dataset be used to examine three types of live streaming recommendation problem?
+## 3. Scientific questions and design
 
-The paper constructs KuaiLive-M3, aligning real-time live streaming content, live streaming and short-video behaviours, and live streaming questionnaires. Three benchmark tasks (Benchmark Tasks) correspond to three different prediction targets.
+**Table 2. Research questions, data design, and benchmark tasks**
 
-1. **Cross-domain Recommendation (Cross-domain Recommendation)**. Given a viewer's live streaming and short-video histories, can short-video behaviour help recommend live streamers? The output is a ranking of streamers.
-2. **Live Stream Highlight Prediction (Live Stream Highlight Prediction)**. Given the segments already observed, is the next segment likely to have high retention and engagement? The output is a continuous score for the next live segment.
-3. **Questionnaire-enhanced Recommendation (Questionnaire-enhanced Recommendation)**. Can combining explicitly expressed preferences for recommendation frequency with playback history improve streamer ranking? The output is also a streamer ranking, but the new signal of interest here is the live streaming questionnaire.
-
-The first two exploit cross-domain histories and the segment sequence within a single live stream respectively. The third examines whether explicit intentions can supplement implicit behaviour. Although all three share the same underlying data, they have distinct settings for data filtering, temporal splitting and evaluation targets.
-
-## 3. Scientific questions and design principles
-
-**Table 2 Real-world problems, data design and their benchmark uses**
-
-| Scientific question | Data design | Supported test |
+| Scientific question | Data design | Benchmark |
 |---|---|---|
-| How can changes in live content over time be represented? | Provide timestamped segment-level embeddings (Segment-level Embeddings) and room-level embeddings (Room-level Embeddings) for the whole session | Predict the engagement level of the next segment from observed segments |
-| How can short-video consumption be linked to live streaming interest? | Connect viewers and creators across both domains with consistent anonymous identifiers, and retain playback records and content vectors for each domain | Compare recommendation methods using only live streaming history versus those also using short-video history |
-| How can engagement behaviour be distinguished from viewers' explicitly expressed recommendation preferences? | Provide viewing and interaction logs, and preserve questionnaire options and open-ended answers in the live streaming context | Test the ranking gain from adding questionnaire options to playback history |
+| How does live content evolve? | Timestamped segment embeddings and room-level embeddings | Predict the next segment&#x27;s engagement |
+| How does interest transfer across domains? | Shared user and creator IDs, play histories, and embeddings | Rank live streamers using live or cross-domain histories |
+| What does stated preference add? | Behavior logs and a two-level questionnaire | Compare streamer ranking with and without questionnaire feedback |
 
-These three designs align time, entities and feedback respectively. Temporal alignment links behaviour to live segments, entity alignment links the same viewer or creator to both content domains, and feedback alignment links viewing history to users' explicit intentions towards streamers. The aligned data allows the appropriate signals to be selected for each research task.
+Temporal alignment connects an interaction to content that was available at the relevant time. Entity alignment connects the same users and authors across domains. Feedback alignment links what viewers did with what they said about seeing a streamer again. These three forms of alignment make it possible to test the contribution of a signal under a benchmark designed for that signal.
 
-## 4. Data and method overview
+## 4. Dataset and benchmark overview
 
-### 4.1 What do the three Ms correspond to?
+### 4.1 What M3 provides
 
-![Figure 2 Overview of the KuaiLive-M3 dataset](assets/2026-arx-KuaiLive-M3/figure-02.png)
+![Figure 2. Overview of the KuaiLive-M3 dataset](assets/2026-arx-KuaiLive-M3/figure-02.png)
 
-**Figure 2 Overview of the KuaiLive-M3 dataset.**
+**Figure 2. Overview of the KuaiLive-M3 dataset**
 
-The author (Author) at the top centre of Figure 2 can publish short videos to the left or go on air to the right. The viewer at the bottom centre can watch and interact on both sides. These two shared identities allow researchers to connect logs that were originally separate. On the short-video side, video-level embeddings (Video-level Embeddings) are generated for each whole video. On the live streaming side, content is cut into chronologically ordered segments, with both segment-level and room-level representations provided, so that one can compare whole sessions as well as track content changes within a single session.
+In Figure 2, the author at the top can publish short videos on the left and host streams on the right. The user below can interact with both. Short videos receive video-level embeddings, while livestreams have temporally ordered segment embeddings and room-level summaries. The bottom panel gives an example of the live-only questionnaire. A viewer can ask to see the streamer whenever they go live, occasionally, or never again. A follow-up asks for reasons or suggestions. The recommendation benchmark uses the first-level response. The open-ended text provides a separate research resource.
 
-Below Figure 2 is the questionnaire specific to the live streaming domain. The first question asks viewers to choose among 'recommend every time they go on air', 'recommend occasionally' and 'do not recommend any more'. Subsequent open-ended questions ask, depending on the choice, about what they like, what could be improved, or why they no longer wish to watch. Plays, likes and gifts record behaviour, whereas the questionnaire records users' expressed recommendation intentions. The benchmarks below use only the options from the first question; open-ended answers are retained in the data as a textual signal that can be studied separately.
+### 4.2 Collection and coverage
 
-### 4.2 How is the data collected and organised?
+The authors randomly selected active Kuaishou users with at least one play log in each of the four weeks from March 4 to March 31, 2026. They collected live and short-video interactions in the same window and randomly downsampled short-video interactions. Live play logs are supplemented by show, comment, like, share, gift, follow, and report events. A show denotes an impression without subsequent room entry. The short-video domain includes comment, like, share, and follow in addition to plays.
 
-The study extracts from Kuaishou (Kuaishou) active users who generated at least one playback log per week between 4 and 31 March 2026, and collects live streaming and short-video behaviours during the same period. Short-video interactions are randomly sampled. On the live streaming side, plays and seven auxiliary behaviours are recorded: exposure without entry, comments, likes, shares, gifts, follows and reports. On the short-video side, plays as well as comments, likes, shares and follows are recorded.
+**Table 3. Dataset size by domain**
 
-**Table 3 Data scale of the two content domains in KuaiLive-M3**
+| Domain | Items | Play logs | Embeddings | Questionnaire responses |
+|---|---|---|---|---|
+| Live | 6,564,013 rooms | 35,806,596 | 6,502,107 room vectors and 88,223,794 segment vectors | 25,403 |
+| Short video | 6,741,159 videos | 111,329,814 | 5,498,631 video vectors | None |
 
-| Content domain | Number of items | Playback records | Multimodal embeddings (Multimodal Embeddings) | Questionnaire answers |
-|---|---:|---:|---|---:|
-| Live streaming | 6,564,013 live rooms | 35,806,596 | 6,502,107 room-level vectors, 88,223,794 segment-level vectors | 25,403 |
-| Short video | 6,741,159 videos | 111,329,814 | 5,498,631 video-level vectors | — |
+The two domains share 21,938 users and 2,185,201 creators. Of 1,061,343 active streamers, 186,895 also published short videos in the window, or 17.6%. This provides a direct author bridge in addition to shared users. The dataset uses consistently anonymized identifiers. Eligible users were randomly presented with the questionnaire, and answering was voluntary. The dataset is released under CC BY-NC-SA 4.0 for noncommercial research and education.
 
-The data covers 21,938 viewers and 2,185,201 creators. Of these, 1,061,343 creators went on air during the observation period, and 186,895 of these streamers also published short videos during the same period, accounting for 17.6% of streaming creators. This is the cross-domain identity overlap ratio within the observation window and helps explain why, in addition to user histories, creators can also connect the two domains. The data is released under CC BY-NC-SA 4.0 for non-commercial research and education.
+### 4.3 How viewing varies within and across streams
 
-### 4.3 How do content and viewing change over time?
+![Figure 3. Interaction patterns in the livestreaming domain](assets/2026-arx-KuaiLive-M3/figure-03.png)
 
-![Figure 3 Interaction patterns in the live streaming domain](assets/2026-arx-KuaiLive-M3/figure-03.png)
+**Figure 3. Interaction patterns in the livestreaming domain**
 
-**Figure 3 Analysis of interaction patterns in the live streaming domain.**
+Panel (a) groups rooms by broadcast duration. The two-to-four-hour group is the largest at 32.8%. Panel (b) counts the distinct rooms visited by each sampled user, with a median of 415. Panel (c) changes the unit to the room: 60.4% of rooms were visited by just one sampled viewer. Rich histories on the user side can therefore coexist with sparse histories on the room side. Panel (d) rescales each stream's timeline to 0%-100%. Normalized concurrent viewership peaks at roughly 28% of the broadcast, then declines. An average over a whole stream would obscure this within-room pattern.
 
-Figure 3(a) groups sessions by total broadcast duration, with the 2-to-4-hour group having the highest share at 32.8%. Figure 3(b) switches to the viewer's perspective, counting how many different live rooms each person watched over four weeks, with a median of 415. Figure 3(c) switches again to the room's perspective, counting how many sampled viewers watched a session; 60.4% of rooms have viewing records from only one sampled viewer. A single person can watch many rooms, while many rooms have very few viewing records in the sample. Together, these two distributions explain why rich user histories and sparse per-room interactions can coexist.
+## 5. Benchmark results
 
-Figure 3(d) maps the start and end of each live stream to 0% and 100% respectively, then compares the number of concurrent viewers at each relative time point. The average curve in the figure peaks at about 28% and then gradually declines. The vertical axis is the normalised concurrent viewing volume, and the curve describes the overall trend at different relative time points in the observed sample. This motivates temporal prediction, because the session-wide average viewing volume erases within-session variation.
+### 5.1 Cross-domain streamer recommendation
 
-## 5. Benchmark experimental results
+The authors apply 5-core filtering separately by domain. They report 7,075,864 interactions from 21,762 viewers and 302,643 creators in the live benchmark, and 49,881,858 interactions from 21,823 viewers over 2,686,313 videos in the short-video domain. Valid live plays are positive examples. Short-video plays must exceed 10% watch progress. Interactions are divided chronologically into training, validation, and test sets in an 8:1:1 ratio. The ranked items in the target domain are streamers.
 
-### 5.1 Cross-domain recommendation: Rich short-video histories need appropriate transfer methods
-
-After applying 5-core filtering (5-core Filtering) separately per domain, the live streaming domain contains 7,075,864 interactions, 21,762 viewers and 302,643 creators, while the short-video domain contains 49,881,858 interactions, 21,823 viewers and 2,686,313 videos. Valid plays are used as positive examples for live streaming, while short-video positives require a watch progress exceeding 10%. The data is split temporally in an 8:1:1 ratio; the recommendation targets are live streamers, and evaluation uses recall (Recall) and normalised discounted cumulative gain (Normalised Discounted Cumulative Gain, NDCG).
-
-**Table 4 Representative results of single-domain and cross-domain recommendation methods**
+**Table 4. Selected single-domain and cross-domain results**
 
 | Method | Type | Recall@10 | NDCG@10 | Recall@20 | NDCG@20 | Recall@40 | NDCG@40 |
-|---|---|---:|---:|---:|---:|---:|---:|
+|---|---|---|---|---|---|---|---|
 | BPRMF | Single-domain | 0.0376 | 0.0965 | 0.0606 | 0.0917 | 0.0934 | 0.0953 |
 | LightGCN | Single-domain | 0.0556 | 0.1358 | 0.0873 | 0.1278 | 0.1313 | 0.1315 |
 | BiTGCF | Cross-domain | 0.0379 | 0.0898 | 0.0592 | 0.0852 | 0.0895 | 0.0889 |
-| MGCCDR | Cross-domain | **0.0817** | **0.1795** | **0.1164** | **0.1651** | **0.1579** | **0.1633** |
+| MGCCDR | Cross-domain | 0.0817 | 0.1795 | 0.1164 | 0.1651 | 0.1579 | 0.1633 |
 
-MGCCDR has the highest values on all metrics among the thirteen methods compared in the paper. Taking Recall@10 as an example, it exceeds the second-place LightGCN by 2.61 percentage points. LightGCN uses only single-domain signals but outperforms all cross-domain methods except MGCCDR. This comparison indicates that the usefulness of auxiliary data depends on whether the transfer model can exploit the heterogeneous relations (Heterogeneous Relations) among viewers, streamers and short videos.
+MGCCDR leads all thirteen methods on the reported Recall and NDCG metrics. Its Recall@10 exceeds LightGCN by 2.61 percentage points. LightGCN, which uses only live-domain data, exceeds every cross-domain baseline except MGCCDR. MGCCDR models heterogeneous links among users, streamers, and short videos. The comparison suggests that how those links are modeled matters when transferring information between domains. The within-model ablation below isolates the contribution of short-video information more directly.
 
-### 5.2 Highlight prediction: Temporal context helps predict the next segment
+### 5.2 Next-segment highlight prediction
 
-The experiment selects, from the 10,000 live rooms with the most playback interactions, sessions containing at least five valid segments and five viewers. The model input is the 128-dimensional embeddings of observed segments, and playback, like and comment logs are used to compute supervision labels (Supervision Labels). Live rooms are sorted by start time and split 70%, 10% and 20% into training, validation and test sets. Kendall's rank correlation coefficient (Kendall's $\tau$) measures the consistency between predicted and true rankings within a room, while mean average precision (Mean Average Precision, mAP) evaluates binary highlight identification.
+The benchmark starts with the 10,000 rooms with the most play interactions and retains rooms with at least five valid segments and five viewers. Rooms are sorted by start time and split 70%/10%/20% by room. All four models receive the same 128-dimensional embeddings. Play, like, and comment events are used to construct supervision. Room-level macro-averaged Kendall's tau assesses ranking agreement; mean average precision (mAP) evaluates binary highlight detection. The threshold delta controls the minimum label difference used to compare segment pairs.
 
-**Table 5 Next-segment highlight prediction results of different methods**
+**Table 5. Next-segment highlight prediction results**
 
-| Method | Kendall's τ (Δ=0) | Kendall's τ (Δ=0.2) | Kendall's τ (Δ=0.4) | mAP |
-|---|---:|---:|---:|---:|
+| Method | Kendall&#x27;s tau (delta=0) | Kendall&#x27;s tau (delta=0.2) | Kendall&#x27;s tau (delta=0.4) | mAP |
+|---|---|---|---|---|
 | MLP | 0.1474 | 0.1248 | 0.0872 | 0.5149 |
-| GRU | **0.5068** | **0.3070** | 0.2777 | **0.7776** |
-| AntPivot-style | 0.5000 | 0.3055 | **0.2917** | 0.7744 |
+| GRU | 0.5068 | 0.3070 | 0.2777 | 0.7776 |
+| AntPivot-style | 0.5000 | 0.3055 | 0.2917 | 0.7744 |
 | KuaiHL-style | 0.4988 | 0.3042 | 0.2887 | 0.7747 |
 
-The multilayer perceptron (Multilayer Perceptron, MLP), which uses only the current segment, is inferior to the three temporal models. The gated recurrent unit (Gated Recurrent Unit, GRU) achieves the highest mAP, while AntPivot-style, which uses hierarchical causal attention, ranks best under the stricter segment-score gap threshold $\Delta=0.4$. In this benchmark, the difference brought by preserving the order of observed segments is greater than the differences among the three temporal models.
+GRU leads on mAP and Kendall's tau at delta 0 and 0.2. The AntPivot-style hierarchy leads at delta 0.4, where the comparison emphasizes pairs with larger score differences. All sequential models outperform the current-segment-only MLP. The benchmark thus provides evidence for using temporal context within this high-activity room sample.
 
-### 5.3 Questionnaire-enhanced recommendation: A small number of explicit choices can supplement playback history
+### 5.3 Questionnaire-enhanced streamer recommendation
 
-The benchmark uses live playback records as implicit feedback, treating 'recommend every time they go on air' and 'recommend occasionally' as positive questionnaire feedback and 'do not recommend any more' as negative feedback. After 5-core filtering over the whole period, chronological leave-one-out (Chronological Leave-one-out) is used. Each retained positive streamer is ranked together with 99 random streamers that have never interacted with the user. Metrics include hit ratio (Hit Ratio, HR), NDCG and mean reciprocal rank (Mean Reciprocal Rank, MRR).
+The benchmark uses live plays as implicit feedback and the first questionnaire response as explicit feedback. Always and occasional recommendation are positive; do not recommend is negative. After full-period 5-core filtering, interactions are split with chronological leave-one-out. In the sampled evaluation, one held-out positive streamer is ranked against 99 randomly selected streamers with whom the user has never interacted.
 
-**Table 6 Representative results of questionnaire-enhanced streamer recommendation**
+**Table 6. Selected questionnaire-enhanced recommendation results**
 
 | Method | NDCG@5 | NDCG@10 | HR@1 | HR@5 | HR@10 | MRR |
-|---|---:|---:|---:|---:|---:|---:|
+|---|---|---|---|---|---|---|
 | GRU4Rec | 0.8942 | 0.9022 | 0.8326 | 0.9431 | 0.9673 | 0.8826 |
-| GRU4Recₘ | 0.9063 | 0.9126 | 0.8511 | 0.9497 | 0.9689 | 0.8957 |
+| GRU4Rec-M | 0.9063 | 0.9126 | 0.8511 | 0.9497 | 0.9689 | 0.8957 |
 | SASRec | 0.9153 | 0.9211 | 0.8646 | 0.9554 | 0.9731 | 0.9054 |
-| SASRecₘ | **0.9231** | **0.9281** | **0.8742** | 0.9613 | 0.9768 | **0.9133** |
+| SASRec-M | 0.9231 | 0.9281 | 0.8742 | 0.9613 | 0.9768 | 0.9133 |
 | FMLP-Rec | 0.9190 | 0.9248 | 0.8694 | 0.9583 | 0.9758 | 0.9093 |
-| FMLP-Recₘ | 0.9216 | 0.9269 | 0.8722 | 0.9602 | 0.9762 | 0.9119 |
-| DFN | 0.9203 | 0.9255 | 0.8671 | **0.9618** | **0.9778** | 0.9095 |
+| FMLP-Rec-M | 0.9216 | 0.9269 | 0.8722 | 0.9602 | 0.9762 | 0.9119 |
+| DFN | 0.9203 | 0.9255 | 0.8671 | 0.9618 | 0.9778 | 0.9095 |
 
-The subscript m indicates that the questionnaire is used as an additional behaviour signal. All three questionnaire-augmented versions outperform their playback-only counterparts on all six metrics. The advantage of SASRecₘ is mainly reflected in top-1 hits and ranking quality, while DFN leads in hit rates at top-5 and top-10. The scores here are obtained under a protocol of 100 candidate streamers per case, which is suitable for interpreting comparisons within the same task.
+The M variants of GRU4Rec, SASRec, and FMLP-Rec incorporate questionnaire feedback as an additional behavior signal. All three improve on their own backbones across the six sampled metrics. Their average relative improvements are 1.18%, 0.77%, and 0.23%, respectively. SASRec-M leads on NDCG@5, NDCG@10, HR@1, and MRR, while DFN leads on HR@5 and HR@10. SAQRec first estimates response propensity and satisfaction and then trains the recommender using a frozen satisfaction teacher. It falls below the strongest baselines; the authors relate this to the sparsity of questionnaire supervision.
 
-## 6. Advanced analysis
+## 6. Technical reading
 
-### 6.1 From raw logs to alignable research units
+### 6.1 Features, labels, and the decision time
 
-The released data contains 18 tables or collections. Shared anonymous identifiers allow records corresponding to the same viewer, creator or content to be linked. When building a task, one should first determine the prediction unit, then choose the joining keys and the availability time of the information.
+The authors use a domain-tuned industrial multimodal large language model based on MiniCPM-V-2B. Inputs include segmented clips, automatic speech recognition transcripts, titles and descriptions, and basic author information. Principal component analysis reduces live-segment embeddings to 128 dimensions and room-level aggregates to 64 dimensions. Short videos have 128-dimensional video-level representations. The release retains only live segments associated with interaction. A live segment timestamp is its end time, and the room embedding aggregates retained segments from the full session. Full-room summaries suit retrospective tasks. An online simulation can instead aggregate the segments already completed at the decision time.
 
-**Table 7 Representative data tables and alignment units**
+**Table 7. Representative data tables and alignment units**
 
-| Data | Representative file or directory | Joining unit and temporal semantics |
+| Data | Examples | Key and time semantics |
 |---|---|---|
-| Author profile (Author Profile) | `author_profile.csv` | `author_id` links streaming, short videos and creator attributes |
-| Live viewing and session information | `live_interaction.csv`, `live_room_meta.parquet` | `user_id` and `live_id` link viewing records to sessions. Viewing records have entry and exit times; sessions have start and end times |
-| Exposure and timestamped feedback | `live_show.parquet`, `live_like.csv`, `live_comment.csv` | Exposure without entry can serve as a negative behaviour cue. Like and comment events can be assigned to segments by time |
-| Live segment vectors | `live_emb_128_ts/` | `live_stream_id`, `segment_id` and the segment-end timestamp |
-| Live questionnaire | `live_questionnaire.csv` | Viewer, streamer and session identifiers link questionnaire options to subsequent answers |
-| Short-video playback and content | `photo_play.parquet`, `photo_emb_128.parquet` | `photo_id` links playback events to video vectors; the same viewer and video may correspond to multiple plays |
+| Creator profile | author_profile.csv | author_id connects author roles and attributes |
+| Live viewing and lifecycle | live_interaction.csv, live_room_meta.parquet | live_id connects sessions with room start and end times |
+| Impressions and event feedback | live_show.parquet, live_like.csv, live_comment.csv | Separate recorded non-entry impressions from timestamped engagement events |
+| Live segment representations | live_emb_128_ts/ | live_stream_id, segment_id, and end timestamp |
+| Questionnaire | live_questionnaire.csv | Match user, streamer, and room IDs |
+| Short-video plays and content | photo_play.parquet, photo_emb_128.parquet | photo_id connects play events with embeddings |
 
-The multimodal large language model (Multimodal Large Language Model, MLLM) uses inputs such as audiovisual segments, automatic speech recognition (Automatic Speech Recognition, ASR) transcripts, titles, descriptions and creator profiles. Through principal component analysis (Principal Component Analysis, PCA), live segment vectors are reduced to 128 dimensions, and the retained segments are aggregated to the room level and further reduced to 64 dimensions. Short videos provide 128-dimensional video-level vectors. Only live segments with interactions are retained, and the embedding timestamp records the segment's end time. The highlight benchmark uses the end time of the previous retained segment as the start time of the current segment, with the first segment starting at the broadcast start time.
+### 6.2 Construction of the highlight score
 
-### 6.2 How are highlight scores composed from viewing and interaction?
-
-Let $r$ denote a live room and $k$ a segment within that room. $N^{\mathrm{entered}}_{r,k}$ is the number of recorded viewers who had entered the room by the start of the segment, and $N^{\mathrm{stay}}_{r,k}$ is the number of these viewers who remained until the segment ended. The live viewer retention rate (Live Viewer Retention Rate, LVTR) is:
+Let r index rooms and k index segments. The live viewer retention rate (LVTR) divides the number of viewers who entered by the segment start and stayed through its end by the number who had entered by the start. The denominator is floored at one.
 
 $$
 \mathrm{LVTR}_{r,k}=\frac{N^{\mathrm{stay}}_{r,k}}{\max(N^{\mathrm{entered}}_{r,k},1)}.
 \tag{1}
 $$
 
-Equation (1) uses the number of viewers who entered before the current segment began as the comparison base, with 1 ensuring a positive denominator. If 20 viewers had entered and 12 of them stayed until the end, the retention rate is 0.60. Viewers who join during the segment are not part of the starting population for this retention calculation.
-
-Engagement density (Engagement Density, ED) measures active feedback. $N^{\mathrm{like}}_{r,k}$ and $N^{\mathrm{comment}}_{r,k}$ are the numbers of like events and comment events within this segment respectively.
+If 12 out of 20 recorded entrants remain through the end, LVTR is 0.60. A viewer who first enters during the segment is outside the starting cohort. Engagement density (ED) measures active feedback using counts of like and comment events during that segment.
 
 $$
 \mathrm{ED}_{r,k}=\frac{N^{\mathrm{like}}_{r,k}+2N^{\mathrm{comment}}_{r,k}}{\max(N^{\mathrm{entered}}_{r,k},1)}.
 \tag{2}
 $$
 
-Equation (2) counts events and gives comments twice the weight. For example, with the same base of 20 viewers and 4 likes and 3 comments in a segment, the engagement density is $(4+2\times3)/20=0.50$. Since likes and comments are events, engagement density describes the number of weighted interactions per unit of viewer base.
-
-Subsequently, the supervision uses the two components separately min–max normalised (Min–max Normalisation) within each room. Denoting the normalised results by $\widetilde{\mathrm{LVTR}}$ and $\widetilde{\mathrm{ED}}$, the segment label is:
+Comments receive twice the weight of likes. For 20 entrants, four likes, and three comments, ED is 0.50. Because it counts events, ED is a density rather than a fraction of viewers who interacted. The authors apply separate within-room min-max normalization to the two signals.
 
 $$
 y_{r,k}=0.6\,\widetilde{\mathrm{LVTR}}_{r,k}+0.4\,\widetilde{\mathrm{ED}}_{r,k}.
 \tag{3}
 $$
 
-Equation (3) unifies retention and active interaction onto a relative scale within each room. If the two normalised components are 0.8 and 0.5, the segment score is 0.68. Each room is normalised separately, so the same score indicates relative performance within its own session. For binary evaluation, the 70th percentile of scores within the room is used as the threshold, and segments at or above the threshold are labelled as highlights.
+For normalized retention 0.8 and normalized engagement density 0.5, the label is 0.68. It is a within-room measure. For binary evaluation, scores at or above that room's 70th percentile become highlights. The percentile is a label construction rule, so the full stream can be used to define it after the fact.
 
-### 6.3 Temporal boundaries of next-segment prediction
-
-Let $\mathbf x_{r,j}$ be the vector of the $j$-th segment in live room $r$. Writing the paper's prediction setup as an input–output relationship makes the temporal misalignment between labels and features intuitive.
+### 6.3 Prediction versus retrospective detection
 
 $$
 \hat y_{r,k+1}=F_\theta(\mathbf x_{r,1},\ldots,\mathbf x_{r,k}).
 \tag{4}
 $$
 
-In Equation (4), the right-hand side uses at most $k$, while the left-hand side predicts $k+1$. The viewing, likes and comments of the next segment are used afterwards to generate the target $y_{r,k+1}$. MLP takes only $\mathbf x_{r,k}$, GRU sequentially aggregates preceding states, AntPivot-style first models local changes with a local window and then integrates longer history with global causal attention (Causal Attention). KuaiHL-style directly uses causal self-attention (Causal Self-attention) on the observed sequence. All four share the content features and supervision definition; the difference lies mainly in how past segments are used.
+Equation (4) limits the model to segment embeddings through k. The behavior recorded in k+1 generates the target after the segment ends. MLP uses only the current representation; GRU summarizes the observed sequence. AntPivot-style uses local causal windows followed by global causal attention. KuaiHL-style applies causal self-attention over the observed sequence. Keeping features and labels comparable makes it possible to study how the models use past content.
 
-### 6.4 How is supervision constructed for the two streamer recommendation benchmarks?
+### 6.4 Supervision for the two streamer-ranking tasks
 
-The cross-domain task treats users' short-video plays as auxiliary behaviour, with the goal of ranking from the set of creators on the live streaming side. The shared `user_id` lets the model learn along the same viewer's two-domain histories, while `author_id` provides creator identities that can be aligned across domains. The rule that short-video watch progress must exceed 10% determines which auxiliary interactions become positives, while the live streaming side retains the valid-play rule.
+Cross-domain recommendation uses live plays as target-domain supervision and screened short-video plays as auxiliary behavior. The shared user ID links histories, and the author ID can link short-video publishing and live hosting. In questionnaire-based ranking the first two frequency preferences collapse into the same positive class. A study that distinguishes always from occasionally would define a different target. The six ranking metrics reflect both whether the held-out streamer is retrieved and where it is placed. Candidate sampling changes the difficulty and interpretation of those metrics.
 
-The questionnaire task treats the three options of the first question according to the direction of intention. The first two options are both positive, and the last is negative. The m versions of the sequence models add a questionnaire behaviour channel, allowing one-to-one comparison with their original versions. SAQRec takes a different route: it first trains prediction of questionnaire response propensity and satisfaction, and then uses the trained satisfaction model to provide supervision for the recommender. The two approaches use the questionnaire as a direct behaviour feature or as an indirect training signal respectively.
+**Reading the metrics.** Recall@K measures the fraction of test targets retrieved in the first K ranks. Normalized discounted cumulative gain (NDCG) assigns greater weight to relevant results near the top. If the one held-out streamer in the questionnaire benchmark ranks third, HR@1 is zero, HR@5 is one, and the example contributes 1/3 to MRR. In highlight prediction, Kendall's tau measures within-room agreement on segment pairs. Larger deltas emphasize pairs with greater differences in ground-truth scores. Mean average precision uses binary labels and measures how early highlights appear in the ranking. A model can find clear highlights while misordering segments of intermediate intensity.
 
-## References
+**Optimization and model selection.** Cross-domain baselines use RecBole or author implementations, 64-dimensional embeddings, batches of 2,048, and AdamW. Learning rate, weight decay, and depth are chosen on validation data. Highlight baselines use AdamW with cosine learning-rate decay, batches of 512, and at most 100 epochs, with validation mAP and early-stopping patience of 10 epochs. Questionnaire baselines use Adam, 64-dimensional embeddings, and default batches of 4,096. They train for at most 100 epochs and select the checkpoint using validation NDCG@10 with the same patience. Replication should preserve the model-selection metric as well as the candidate protocol.
 
-Guo, K., Qu, C., Cheng, J., Zhang, X., Wang, S., Zhang, X., Wang, X., Zhang, L., Hu, L., & Xu, J. (2026). KuaiLive-M3: A multi-modal, multi-domain, and multi-feedback dataset for live streaming recommendation. *arXiv preprint arXiv:2607.24862*. [https://arxiv.org/abs/2607.24862](https://arxiv.org/abs/2607.24862)
+### 6.5 Released files, joins, and example
+
+**Table 8. The 18 released tables or collections grouped by grain**
+
+| Grain | File or collection | Use |
+|---|---|---|
+| Shared entities | author_profile.csv, user_id_set.csv | author_id links creator profiles and roles, and user_id identifies the viewer population |
+| Live session | live_room_set.csv, live_room_meta.parquet | live_id identifies a broadcast, author_id identifies the streamer, and start_timestamp and end_timestamp define the historical active interval |
+| Viewing and impression | live_interaction.csv, live_show.parquet | Viewing sessions include start and end times, source, autoplay, duration, and event counts. Impression rows include show_timestamp and no subsequent entry |
+| Live events | live_comment.csv, live_like.csv, live_share.csv | Event timestamps align each interaction. Comment text is content; share status is is_share_success |
+| Explicit feedback | live_questionnaire.csv | Link user_id, author_id, and live_stream_id to select_option and second_select_option |
+| Live content features | live_emb_64.parquet, live_emb_128_ts/ | Room vectors use live_id. Segment vectors include live_stream_id, segment_id, and end timestamp in 18 Parquet shards |
+| Short-video activity | photo_interaction.csv, photo_play.parquet | Aggregated behavior and event-level plays. Repeat views can generate multiple rows for the same user and video |
+| Short-video entities and features | photo_id_set.csv, photo_meta.parquet, photo_tag.csv, photo_emb_128.parquet | photo_id connects metadata, four-level taxonomy, and the 128-dimensional embedding. author_id links to creator identity |
+
+Suppose viewer 101 is shown room 7002 at 20:00:02 without entering, then enters room 7001 hosted by author 9001 at 20:00:10 and comments at 20:00:35. The first row is an impression without entry for 7002. To associate the comment with a viewing session in 7001, match viewer and room, then test whether the event time falls in the viewing interval. Matching IDs alone can duplicate comments across repeat visits. Avoid counting the same comment both as an event and as part of the session total.
+
+If two segments of 7001 end at 20:00:30 and 20:00:50, only the first is available at 20:00:40. The authors use the previous retained segment's end as the next segment's start, and room start as the first boundary. Retained segments can have gaps in the original sequence. Reconstructing exact unobserved boundaries requires additional segmentation information. The questionnaire schema has no independent answer timestamp. State any rule used to position a matched answer in a play sequence, and treat a missing response as unobserved preference.
+
+### 6.6 What the additional v2 evaluations show
+
+**Table 9. Short-video ablation and full-candidate results**
+
+| Comparison | Metric | Without signal | With signal | Relative change |
+|---|---|---|---|---|
+| MGCCDR without video vs. full model | Recall@10 | 0.0731 | 0.0817 | +11.76% |
+| Same comparison | NDCG@10 | 0.1591 | 0.1795 | +12.82% |
+| Same comparison | Recall@40 | 0.1669 | 0.1579 | -5.39% |
+| FMLP-Rec vs. FMLP-Rec-M, full pool | NDCG@10 | 0.2787 | 0.3788 | - |
+| SASRec vs. SASRec-M, full pool | NDCG@10 | 0.2641 | 0.3741 | - |
+
+Adding short-video information to MGCCDR improves five of six reported metrics, including Recall@10 and NDCG@10, while Recall@40 drops. The ablation supports the contribution of the auxiliary domain at early ranks for this model. Retrieval at a larger cutoff can move in a different direction.
+
+The full-pool questionnaire evaluation replaces 99 random alternatives with the full streamer candidate pool. The mean relative gains across six metrics are 11.87% for GRU4Rec-M, 43.14% for SASRec-M, and 36.84% for FMLP-Rec-M, relative to their respective backbones. FMLP-Rec-M leads the methods reported in the full-candidate table, whereas SASRec-M leads several sampled metrics. The two protocols should be interpreted separately. A live serving study would also need to restrict the candidate set to eligible and currently active streams.
+
+### 6.7 Research designs enabled by the release
+
+- **Online staytime or exit prediction.** Make the viewing session and prediction time explicit. Compare a log-only model with one that adds currently available content, and evaluate voluntary entry and autoplay separately.
+- **Sources of cross-domain transfer.** Add same-user short-video history and then author or semantic links in separate steps. Stratify by creator overlap and user-history density and report multiple cutoffs.
+- **Disagreement between behavior and stated preference.** Preserve the ordered questionnaire categories and examine whether long views coexist with requests to stop recommending a streamer. Test open-ended responses separately. Random delivery to eligible users does not ensure that voluntary respondents represent all eligible users.
+- **Reproducibility.** Document split boundaries, candidate pools, missing vectors, segment gaps, and event-assignment rules. The public embeddings support reproducing experiments with the supplied representations. Re-extracting the same features is a separate task because the industrial encoder is unavailable. For field encodings and additional examples, see the [dataset report in Chinese](2026-KuaiLive-M3-dataset-report.md).
+
+## 7. References
+
+Guo, K., Qu, C., Cheng, J., Zhang, X., Wang, S., Zhang, X., Wang, X., Zhang, L., Hu, L., & Xu, J. (2026). KuaiLive-M3: A multi-modal, multi-domain, and multi-feedback dataset for live streaming recommendation. *arXiv preprint arXiv:2607.24862v2*. [arXiv v2](https://arxiv.org/abs/2607.24862v2)
