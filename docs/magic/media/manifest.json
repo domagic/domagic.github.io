@@ -234,22 +234,22 @@
     },
     {
       "relPath": "academic/assets/2026-arx-KuaiLive-M3/figure-01.png",
-      "sha256": "095c9d9f2cd43d14b9499c63934ee14a8a26aaaa83370ac682a8ae0814bc01bc",
-      "bytes": 142435,
+      "sha256": "8fcce338df57184604b8e99844e1a8a51df73ece541154d4e9ce20fc7530bc3c",
+      "bytes": 141612,
       "mime": "image/png",
       "urlPath": "/magic/media/academic/2026-arx-KuaiLive-M3/figure-01.png"
     },
     {
       "relPath": "academic/assets/2026-arx-KuaiLive-M3/figure-02.png",
-      "sha256": "2d9f16bfa83b1774d349bcb5157a20de5dfffdb3454bc0a1a2840ad22bd5e643",
-      "bytes": 115337,
+      "sha256": "cd3c7d8d5f93bf27190be3636209299ba25d31709af3285b174cc1abf14da9d0",
+      "bytes": 115226,
       "mime": "image/png",
       "urlPath": "/magic/media/academic/2026-arx-KuaiLive-M3/figure-02.png"
     },
     {
       "relPath": "academic/assets/2026-arx-KuaiLive-M3/figure-03.png",
-      "sha256": "6235885c89876e9a092a4478027cec4ecd299c4057cfee8eb8e9a5e2c1e5858e",
-      "bytes": 80405,
+      "sha256": "b6ea125e319409fea7ba85d50748896472433b532d9b68b1ffb89d28b777164a",
+      "bytes": 79849,
       "mime": "image/png",
       "urlPath": "/magic/media/academic/2026-arx-KuaiLive-M3/figure-03.png"
     },
