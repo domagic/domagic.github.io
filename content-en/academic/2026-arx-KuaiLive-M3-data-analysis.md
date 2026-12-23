@@ -71,14 +71,6 @@ The live segment vector table accounts for 18.05% of all records and 70.42% of s
 
 #### Counts and field distributions across record types
 
-![Counts of major entities and behavioral records (log scale on the horizontal axis)](assets/kuailive-m3-data-analysis-report/fig01_scale-en.png)
-
-**Figure 1 Counts of major entities and behavioral records (log scale on the horizontal axis)**
-
-![Field counts and business lines of the 18 data tables](assets/kuailive-m3-data-analysis-report/fig24_schema_overview-en.png)
-
-**Figure 2 Field counts and business lines of the 18 data tables**
-
 ### 1.2 Who is covered by these data
 
 The public [KuaiLive-M3](https://imgkkk574.github.io/KuaiLive-M3/) release places live streaming and short videos under the same set of anonymized users. M3 stands for multi-modal, multi-domain, and multi-feedback. Users and authors keep their own anonymized IDs in each business line, while live streams and videos are numbered separately; there is no unified `item_id`.
@@ -152,9 +144,9 @@ In the individual play table, 133 rows lack a creator ID, and 1,005,680 rows hav
 
 These checks can overlap. Users may browse comments without posting, or like and then unlike. When analyzing impression conversion, check records where the numerator exceeds the denominator or the denominator is zero, and estimate results both with and without them.
 
-![Anomalies and consistency checks in behavioral records](assets/kuailive-m3-data-analysis-report/fig14_quality-en.png)
+![Figures 1-3　Counts of major entities and behavioral records (log scale on the horizontal axis); Field counts and business lines of the 18 data tables; Anomalies and consistency checks in behavioral records](assets/kuailive-m3-data-analysis-report/pack-01-en.png)
 
-**Figure 3 Anomalies and consistency checks in behavioral records**
+**Figures 1-3　Counts of major entities and behavioral records (log scale on the horizontal axis); Field counts and business lines of the 18 data tables; Anomalies and consistency checks in behavioral records**
 
 #### Live sessions and individual likes
 
@@ -178,15 +170,7 @@ There are 95 negative-duration plays and one entry time earlier than 2000. In th
 
 For the 64-dimensional room vectors, the 1st and 99th percentiles of the norm are 0.6497 and 0.9920, with the middle half between 0.802 and 0.912. There are no duplicate streams and all components are finite. Room vectors and segment vectors cover exactly the same set of streams. Room vectors serve whole-stream retrieval and clustering, but cannot distinguish different time periods within a stream.
 
-![Distribution of L2 norms of room vectors](assets/kuailive-m3-data-analysis-report/fig12_embedding_norm-en.png)
-
-**Figure 4 Distribution of L2 norms of room vectors**
-
 Short-video vectors contain no duplicate video IDs, and all components are finite. In single precision, the maximum deviation of the norm from 1 is 1.8e-07. Standard deviations across dimensions range from 0.049 to 0.090.
-
-![Mean and standard deviation of each short-video vector dimension](assets/kuailive-m3-data-analysis-report/fig29_video_emb-en.png)
-
-**Figure 5 Mean and standard deviation of each short-video vector dimension**
 
 **Live segment vectors.** A full check found no dimension errors, zero norms, or non-finite components. The 1st, 25th, 50th, 75th, and 99th percentiles of the norm are 58.553, 70.700, 77.471, 84.449, and 105.154. Before comparing segments, apply L2 normalization row by row and then compute cosine similarity.
 
@@ -200,17 +184,13 @@ Of 2,184,047 authors, 99.52% publish short videos and 72.70% have a live-streami
 
 Women make up 54.97% of authors and men 44.80%. The 31–40 age group is the largest at 644,838 authors (29.52%). Beyond missing values, gender and age are explicitly labeled UNKNOWN for 2,626 and 2,799 authors respectively.
 
-![Shares of authors by gender, age, and follower scale](assets/kuailive-m3-data-analysis-report/fig02_author_profile-en.png)
+![Figures 4-6　Distribution of L2 norms of room vectors; Mean and standard deviation of each short-video vector dimension; Shares of authors by gender, age, and follower scale](assets/kuailive-m3-data-analysis-report/pack-02-en.png)
 
-**Figure 6 Shares of authors by gender, age, and follower scale**
+**Figures 4-6　Distribution of L2 norms of room vectors; Mean and standard deviation of each short-video vector dimension; Shares of authors by gender, age, and follower scale**
 
 #### 3.1.2 Peak hours for comments and shares
 
 Converting comment Unix millisecond timestamps to Beijing time gives a comment peak at 21:00 with 1,043,233 comments. Shares are aggregated by raw clock time and peak at 12:00 with 24,421 shares. Because the time zone of share timestamps has not been confirmed, no inference is drawn about the relative timing of the two interaction types.
-
-![Hourly counts of live comments and shares](assets/kuailive-m3-data-analysis-report/fig03_hourly-en.png)
-
-**Figure 7 Hourly counts of live comments and shares**
 
 #### 3.1.3 Comment text
 
@@ -218,27 +198,19 @@ The median length of the 8,281,923 comments is only 4 characters. 24.13% contain
 
 There are 87,830 comments ending with three ASCII periods (1.06%), of which 87,180 are exactly at the sample maximum length of 43 characters. This pattern suggests text truncation, so trailing ellipses may not be authored by users.
 
-![Comment length and emoji markers](assets/kuailive-m3-data-analysis-report/fig04_comment_text-en.png)
-
-**Figure 8 Comment length and emoji markers**
-
 ### 3.2 Short-video playback and interaction
 
 #### 3.2.1 Half-watched and completed plays
 
 Counting row by row in the aggregate table, 19,478,824 rows have average progress equal to 1 (34.86%). Progress between 50% and 55% accounts for 4.55%, with the adjacent bins at 2.81% and 2.74%. Because each row may combine multiple plays, these shares cannot show that users habitually swipe away halfway.
 
-![Distribution of short-video play progress](assets/kuailive-m3-data-analysis-report/fig05_play_progress-en.png)
+![Figures 7-9　Hourly counts of live comments and shares; Comment length and emoji markers; Distribution of short-video play progress](assets/kuailive-m3-data-analysis-report/pack-03-en.png)
 
-**Figure 9 Distribution of short-video play progress**
+**Figures 7-9　Hourly counts of live comments and shares; Comment length and emoji markers; Distribution of short-video play progress**
 
 #### Interactions per hundred impressions
 
 The aggregate table records 58,280,434 impressions. Per 100 impressions there are 37.77 completions, 4.61 likes, 0.74 comments, 0.53 shares, and 0.27 follows. Behaviors can overlap; all items use impressions as the denominator.
-
-![Short-video interactions normalized by impressions](assets/kuailive-m3-data-analysis-report/fig06_funnel-en.png)
-
-**Figure 10 Short-video interactions normalized by impressions**
 
 #### User activity
 
@@ -246,25 +218,17 @@ The 21,912 users leave 2,549.8 aggregate rows on average, with a median of 1,836
 
 Per 100 likes there are 7.51 unlikes, and per 100 follows there are 8.95 unfollows. The two actions may occur on different dates, so this ratio cannot be read as the probability that a given like or follow was withdrawn.
 
-![Number of short-video interaction rows per user](assets/kuailive-m3-data-analysis-report/fig16_user_activity-en.png)
-
-**Figure 11 Number of short-video interaction rows per user**
-
 #### 3.2.2 Categories, duration, and engagement
 
 The three most-impressed level-1 categories are celebrity entertainment (4.492 million), film/TV/variety (4.276 million), and Other (3.906 million). By completion rate, the top three are livelihood news (60.40%), astrology and fortune-telling (60.01%), and current affairs (49.97%), while the bottom three from lowest to highest are film/TV/variety (25.06%), beauty (25.16%), and food (27.09%). Comedy and selfies reach 48.07% and 44.32% respectively.
 
-![Top 15 level-1 categories by impressions and their completion rates](assets/kuailive-m3-data-analysis-report/fig07_category-en.png)
+![Figures 10-12　Short-video interactions normalized by impressions; Number of short-video interaction rows per user; Top 15 level-1 categories by impressions and their completion rates](assets/kuailive-m3-data-analysis-report/pack-04-en.png)
 
-**Figure 12 Top 15 level-1 categories by impressions and their completion rates**
+**Figures 10-12　Short-video interactions normalized by impressions; Number of short-video interaction rows per user; Top 15 level-1 categories by impressions and their completion rates**
 
 Among videos with duration recorded, the median duration is 56.47 seconds. Restricting to videos with category labels, the 3–5 s, 5–10 s, and 10–15 s groups have completion rates of 98.63%, 91.85%, and 68.83% respectively. In the 30–60 s group, the completion rate drops to 37.86%.
 
 The last duration bin includes videos of exactly 600 seconds and has a completion rate of 7.50%. Considering only videos strictly longer than 600 seconds gives 7.50% with labels and 7.47% with unlabeled videos included. When comparing categories, videos of similar duration should be grouped together first.
-
-![Video duration, video count, and completion rate](assets/kuailive-m3-data-analysis-report/fig08_duration-en.png)
-
-**Figure 13 Video duration, video count, and completion rate**
 
 #### 3.2.3 Short-video content vectors
 
@@ -285,10 +249,6 @@ Auto-play has the highest completion rate (26.28%). Swipe-up accounts for 72.70%
 | SLIDE_DOWN_ENTER | 6,621,234 | 16.165% | 2.863% | 15.238% | 0.273% |
 | AUTO_ENTER | 5,615,594 | 26.279% | 2.213% | 19.818% | 0.131% |
 | UNKNOWN | 1,155,317 | 19.430% | 1.002% | 0.111% | 2.794% |
-
-![Play entry and completion rate](assets/kuailive-m3-data-analysis-report/fig27_play_entry-en.png)
-
-**Figure 14 Play entry and completion rate**
 
 A new follow means not followed before the play and followed after it, with the denominator being all plays through that entry. The project [field guide](https://imgkkk574.github.io/KuaiLive-M3/description/) gives the usual positive-example rule for individual plays: progress computed from play start/end times and video duration reaches 10%. The progress figure above uses that value only as a reference.
 
@@ -319,9 +279,9 @@ After excluding records of one hour or longer, 110,934,416 plays remain. Within 
 
 The field guide does not list the mapping from integers to states. Under the tentative mapping above, the unlike-to-new-like ratio is 2.08%. The aggregate table gives 7.51%; the two cannot substitute for each other.
 
-![Like status and new follows](assets/kuailive-m3-data-analysis-report/fig28_play_like_follow-en.png)
+![Figures 13-15　Video duration, video count, and completion rate; Play entry and completion rate; Like status and new follows](assets/kuailive-m3-data-analysis-report/pack-05-en.png)
 
-**Figure 15 Like status and new follows**
+**Figures 13-15　Video duration, video count, and completion rate; Play entry and completion rate; Like status and new follows**
 
 The author was already followed before 12,964,957 plays (11.65%) and after 13,163,835 plays (11.82%). Of these, 220,355 changed from not followed to followed and 21,477 changed in the opposite direction. The difference, 198,878, exactly matches the change in already-followed records before and after plays, raising the followed share by 0.18 percentage points.
 
@@ -331,10 +291,6 @@ The author was already followed before 12,964,957 plays (11.65%) and after 13,16
 
 21,729 users submitted 25,403 questionnaires. Looking at the first choice of each response, "Notify me when the stream starts" accounts for 60.83%, "Recommend moderately" 14.28%, "Tip" 13.74%, and "Do not recommend again" 11.15%. User counts in the table below are deduplicated within each option.
 
-![Distribution of first choices and follow-up response rates](assets/kuailive-m3-data-analysis-report/fig09_questionnaire-en.png)
-
-**Figure 16 Distribution of first choices and follow-up response rates**
-
 **Table 10 First choices, follow-up rates, and short-video behavior**
 
 | First choice | Responses | Follow-up filled | Users | Interaction rows per user | Impressions per user | Likes per user | Completion rate |
@@ -343,10 +299,6 @@ The author was already followed before 12,964,957 plays (11.65%) and after 13,16
 | Recommend moderately | 3,627 | 7.33% | 3,385 | 2,800.6 | 2,915.25 | 136.60 | 36.86% |
 | Tip | 3,491 | 100.00% | 2,972 | 2,872.9 | 2,926.78 | 144.41 | 41.71% |
 | Do not recommend again | 2,832 | 23.52% | 2,614 | 2,625.7 | 2,761.05 | 78.85 | 37.44% |
-
-![Short-video impressions per user across questionnaire groups](assets/kuailive-m3-data-analysis-report/fig15_question_behavior-en.png)
-
-**Figure 17 Short-video impressions per user across questionnaire groups**
 
 Every response in the "Tip" group has follow-up content, and this group also has the highest likes per user in short videos. The questionnaire may display different follow-up questions by option, so response rates cannot show which group is more willing to answer.
 
@@ -367,15 +319,11 @@ All 21,938 users have live viewing records. Narrowing live participation to comm
 | Commented or shared | Short-video interaction users | 20,824 | 99.88% | 94.92% |
 | Questionnaire respondents | Short-video interaction users | 21,706 | 99.89% | 98.96% |
 
-![User overlap (intersection over union, i.e. Jaccard coefficient)](assets/kuailive-m3-data-analysis-report/fig10_overlap-en.png)
+![Figures 16-18　Distribution of first choices and follow-up response rates; Short-video impressions per user across questionnaire groups; User overlap (intersection over union, i.e. Jaccard coefficient)](assets/kuailive-m3-data-analysis-report/pack-06-en.png)
 
-**Figure 18 User overlap (intersection over union, i.e. Jaccard coefficient)**
+**Figures 16-18　Distribution of first choices and follow-up response rates; Short-video impressions per user across questionnaire groups; User overlap (intersection over union, i.e. Jaccard coefficient)**
 
 At the stream level, 668,995 streams have comments (10.19%), 77,272 have shares (1.18%), and 6,502,107 have vectors (99.06%). Of 221,334 share records, 96.25% are successful shares.
-
-![Live stream coverage and share success rate](assets/kuailive-m3-data-analysis-report/fig11_coverage-en.png)
-
-**Figure 19 Live stream coverage and share success rate**
 
 Only behaviors of sampled users are recorded. A stream absent from the comment table merely means these users left no visible comment.
 
@@ -388,10 +336,6 @@ Only behaviors of sampled users are recorded. A stream absent from the comment t
 | Live comments | 181,263 | 181,263 | 100.00% |
 | Short-video metadata | 1,311,011 | 1,309,280 | 100.00% |
 
-![Video completion rate by creator gender, age, and follower scale](assets/kuailive-m3-data-analysis-report/fig13_author_engagement-en.png)
-
-**Figure 20 Video completion rate by creator gender, age, and follower scale**
-
 Matched live-streaming hosts and short-video authors all carry the corresponding identity flags. Whether an author publishes in both domains and whether a given user encountered that author in both domains are two different questions. Cross-domain validation further requires restricting to the same user–author pair and reconstructing the order of exposure in time.
 
 ### 3.4 Live viewing and interaction
@@ -400,9 +344,9 @@ Matched live-streaming hosts and short-video authors all carry the corresponding
 
 92,530,214 impression records correspond to 41,691,227 distinct user–stream pairs. 17,579,293 of these pairs also appear in the viewing table, an overlap of **42.17%**. Among them, 735,589 also appear in the like detail table, or 4.18% of the overlapping pairs.
 
-![Overlap of user–stream pairs across the three tables](assets/kuailive-m3-data-analysis-report/fig15_live_funnel-en.png)
+![Figures 19-21　Live stream coverage and share success rate; Video completion rate by creator gender, age, and follower scale; Overlap of user–stream pairs across the three tables](assets/kuailive-m3-data-analysis-report/pack-07-en.png)
 
-**Figure 21 Overlap of user–stream pairs across the three tables**
+**Figures 19-21　Live stream coverage and share success rate; Video completion rate by creator gender, age, and follower scale; Overlap of user–stream pairs across the three tables**
 
 Requiring impressions and likes to co-occur gives 743,758 pairs, or 1.78% of all impression pairs. By the [project definition](https://imgkkk574.github.io/KuaiLive-M3/description/), `live_show` records only impressions where the cover was seen without entering. A viewer may have entered the same stream at another moment, or viewed first and swiped away later. **42.17% measures table overlap and cannot be used to compute a click-through rate.**
 
@@ -410,15 +354,7 @@ Requiring impressions and likes to co-occur gives 743,758 pairs, or 1.78% of all
 
 Among 21 sources, the Following page accounts for 55.72%, the featured recommendation feed 16.70%, and the discovery feed 9.76%. By follow status, 61.10% of sessions occur when the streamer is already followed at entry and 61.61% at exit. Already-followed streamers are also reached from other pages.
 
-![Ten entry sources with the most viewing sessions](assets/kuailive-m3-data-analysis-report/fig16_entry_source-en.png)
-
-**Figure 22 Ten entry sources with the most viewing sessions**
-
 There are 8 entry actions. Swipe-up accounts for 52.96% and click for 36.37%. Even within the same Following page, clicking into a live room and swiping into one are two distinct entry behaviors.
-
-![Distribution of entry actions across viewing sessions](assets/kuailive-m3-data-analysis-report/fig17_entry_action-en.png)
-
-**Figure 23 Distribution of entry actions across viewing sessions**
 
 #### Mean viewing duration and engagement by entry
 
@@ -437,9 +373,9 @@ There are 8 entry actions. Swipe-up accounts for 52.96% and click for 36.37%. Ev
 
 The click group's mean viewing duration is 8.1 times that of the swipe-up group, and its liked-session share is 7.9 times. Auto-enter accounts for only 0.30% of all sessions.
 
-![Mean viewing duration and liked-session share by major source](assets/kuailive-m3-data-analysis-report/fig23_source_quality-en.png)
+![Figures 22-24　Ten entry sources with the most viewing sessions; Distribution of entry actions across viewing sessions; Mean viewing duration and liked-session share by major source](assets/kuailive-m3-data-analysis-report/pack-08-en.png)
 
-**Figure 24 Mean viewing duration and liked-session share by major source**
+**Figures 22-24　Ten entry sources with the most viewing sessions; Distribution of entry actions across viewing sessions; Mean viewing duration and liked-session share by major source**
 
 #### How source differences affect recommendation evaluation
 
@@ -451,14 +387,6 @@ When comparing two recommendation models, report viewing duration, engagement ra
 
 A single view lasts 119.8 seconds on average, and 45.43% of sessions last under 5 seconds. The mean is influenced by a small number of long sessions, so engagement is compared further across duration groups.
 
-![Distribution of single live viewing durations](assets/kuailive-m3-data-analysis-report/fig18_play_duration-en.png)
-
-**Figure 25 Distribution of single live viewing durations**
-
-![Engagement shares by viewing duration group](assets/kuailive-m3-data-analysis-report/fig19_duration_engagement-en.png)
-
-**Figure 26 Engagement shares by viewing duration group**
-
 Among sessions under 5 seconds, 0.36% have likes and 0.04% have comments. Among sessions of at least 30 minutes, the corresponding shares are 26.00% and 33.50%. Longer viewing also provides more time in which interaction can occur. Compare within a uniform first-30-seconds window, or compute event density per accumulated viewing minute.
 
 Follows behave differently. The liked shares are 5.37% in the 30–60 s group and 13.39% in the 3–10 min group. The share of sessions with a follow peaks at 1.79% in the 3–10 min group and drops to 1.28% at 30 minutes and above. From the shortest to the longest group, the gift share rises from 0.01% to 12.25%.
@@ -469,15 +397,11 @@ Bins include their lower bound and exclude their upper bound. The 1,607 sessions
 
 In Beijing time, non-entry impressions, viewing entries, and individual likes peak at 21:00 (8.47%), 21:00 (9.21%), and 20:00 (12.15%) respectively. Percentages give each hour's share of that event type. Impressions and entries are lowest between 4:00 and 5:00, while likes bottom out one hour earlier.
 
-![Beijing-time distribution of impressions, entries, and likes](assets/kuailive-m3-data-analysis-report/fig20_live_hour-en.png)
+![Figures 25-27　Distribution of single live viewing durations; Engagement shares by viewing duration group; Beijing-time distribution of impressions, entries, and likes](assets/kuailive-m3-data-analysis-report/pack-09-en.png)
 
-**Figure 27 Beijing-time distribution of impressions, entries, and likes**
+**Figures 25-27　Distribution of single live viewing durations; Engagement shares by viewing duration group; Beijing-time distribution of impressions, entries, and likes**
 
 #### 3.4.5 Impressions and viewing frequency
-
-![Ratio of sessions to impressions by cumulative user impressions](assets/kuailive-m3-data-analysis-report/fig21_exposure_entry-en.png)
-
-**Figure 28 Ratio of sessions to impressions by cumulative user impressions**
 
 17,184 users (78.33%) receive more than 1,000 cumulative impressions. Per 100 non-entry impressions, the 11–30 group has 72.3 views, the 31–100 group 50.1, the 101–1,000 group 33.8, and the above-1,000 group 38.8.
 
@@ -493,10 +417,6 @@ The 4–10 group contains only 2 users with 13 impressions and 27 views. The two
 | Recommend moderately | 3,385 | 1,599.4 | 2,689.3 | 3.03% | 3.79% | 0.23% |
 | Tip | 2,972 | 1,355.5 | 2,856.7 | 3.79% | 5.36% | 0.27% |
 | Do not recommend again | 2,614 | 2,136.3 | 3,635.0 | 2.25% | 3.29% | 0.15% |
-
-![Viewing intensity and engagement intensity by questionnaire group](assets/kuailive-m3-data-analysis-report/fig22_survey_live-en.png)
-
-**Figure 29 Viewing intensity and engagement intensity by questionnaire group**
 
 The "Do not recommend again" group has the most sessions per user (2,136.3) but the lowest shares of liked and shared sessions (2.25% and 0.15%). The "Tip" group has the fewest sessions per user (1,355.5) but the highest share of commented sessions (5.36%).
 
@@ -521,15 +441,11 @@ The earliest stream started at 18:24 UTC on 2026-02-24, before the start of view
 
 Even a half-hour stream can cross midnight. In Beijing time, 919,961 streams with known start and end times cross a date boundary (14.07%); in UTC, 674,420 do (10.32%).
 
-![Start times and known duration distribution](assets/kuailive-m3-data-analysis-report/fig26_room_lifecycle-en.png)
+![Figures 28-30　Ratio of sessions to impressions by cumulative user impressions; Viewing intensity and engagement intensity by questionnaire group; Start times and known duration distribution](assets/kuailive-m3-data-analysis-report/pack-10-en.png)
 
-**Figure 30 Start times and known duration distribution**
+**Figures 28-30　Ratio of sessions to impressions by cumulative user impressions; Viewing intensity and engagement intensity by questionnaire group; Start times and known duration distribution**
 
 Among streams with known duration, 2–5 hours account for 39.27% and 1–2 hours for 27.34%. Across 1,061,343 hosts, the mean is 6.18 streams, the median 2, the 90th percentile 17, and the maximum 477.
-
-![Hourly comparison of short-video plays and live stream starts](assets/kuailive-m3-data-analysis-report/fig30_new_hourly-en.png)
-
-**Figure 31 Hourly comparison of short-video plays and live stream starts**
 
 Hours in both figures follow the original UTC clock; add 8 hours for Beijing time. The two curves in the second figure represent play events and newly started streams on different vertical scales. The number of starts also does not directly equal the number of streams live at that moment.
 
@@ -580,10 +496,6 @@ For each event at time t, find the latest segment in the same stream that ended 
 | Individual like | 49,540,590 | 5.75% | 33.10% | 59.87% | 84.80% | 98.12% |
 | Comment | 8,281,923 | 6.38% | 36.35% | 64.37% | 90.03% | 98.30% |
 
-![Same-stream segment coverage before impressions, entries, likes, and comments](assets/kuailive-m3-data-analysis-report/fig31_segment_coverage-en.png)
-
-**Figure 32 Same-stream segment coverage before impressions, entries, likes, and comments**
-
 A one-minute lookback before entry matches 25,745,512 sessions. Extending the window to five minutes adds 8,492,832 matches, but the added matches correspond to content further from the entry moment.
 
 #### If only records with recent segments are kept
@@ -596,9 +508,9 @@ Keep flags such as whether a match exists, seconds to the nearest prior time poi
 
 Take entry as the start and exit as the end. A segment ending within this interval counts as a match, excluding one ending exactly at exit. Of all 35,806,596 sessions, 9,857,629 meet this condition (**27.53%**), and 7,220,590 of them also have a segment ending in the minute before entry. A viewer may enter midway through a segment, so this cannot establish that they saw the entire segment.
 
-![Coverage before entry versus during viewing by viewing duration](assets/kuailive-m3-data-analysis-report/fig33_segment_session-en.png)
+![Figures 31-33　Hourly comparison of short-video plays and live stream starts; Same-stream segment coverage before impressions, entries, likes, and comments; Coverage before entry versus during viewing by viewing duration](assets/kuailive-m3-data-analysis-report/pack-11-en.png)
 
-**Figure 33 Coverage before entry versus during viewing by viewing duration**
+**Figures 31-33　Hourly comparison of short-video plays and live stream starts; Same-stream segment coverage before impressions, entries, likes, and comments; Coverage before entry versus during viewing by viewing duration**
 
 **Table 19 Segment matching by viewing duration**
 
@@ -619,10 +531,6 @@ Entry decisions should be analyzed using pre-entry information. For in-viewing i
 #### 3.5.3 Time interval and within-stream content similarity
 
 Sorting retained time points within each stream gives a median adjacent interval of 64.66 seconds, with the 25th and 75th percentiles at 57.92 and 215.44 seconds. Adjacent intervals vary widely, so defining history by a fixed number of segments yields different actual lookback times.
-
-![Cosine similarity between adjacent segment pairs in the same stream](assets/kuailive-m3-data-analysis-report/fig34_segment_similarity-en.png)
-
-**Figure 34 Cosine similarity between adjacent segment pairs in the same stream**
 
 **Table 20 Cosine similarity of adjacent segments by time interval**
 
@@ -997,10 +905,6 @@ Shards part00 through part17 in the segment directory share the same schema. Seg
 
 Deduplicate non-null identifiers in each source table. By default, the target column shares the source name, with `live_stream_id` mapped to `live_id`. 1:1 means at most one source row per identifier; N:1 means multiple source rows can map to the same identifier.
 
-![Hit rates of unique identifiers across tables (blank means no corresponding field)](assets/kuailive-m3-data-analysis-report/fig25_relation_map-en.png)
-
-**Figure 35 Hit rates of unique identifiers across tables (blank means no corresponding field)**
-
 **Table 44 Overlap of user–stream pairs across tables**
 
 | Pair check | Source pairs | Overlapping pairs | Overlap rate |
@@ -1047,3 +951,7 @@ Deduplicate non-null identifiers in each source table. By default, the target co
 | live_emb_128_ts | `live_stream_id` | live_room_set | N:1 | 6,502,107 | 6,502,107 | 100.0000% |
 
 After deduplicating by author, the aggregate short-video table reaches a 99.9437% profile match rate. By row count, 349,133 rows are unmatched, giving a 99.3751% match rate.
+
+![Figures 34-35　Cosine similarity between adjacent segment pairs in the same stream; Hit rates of unique identifiers across tables (blank means no corresponding field)](assets/kuailive-m3-data-analysis-report/pack-12-en.png)
+
+**Figures 34-35　Cosine similarity between adjacent segment pairs in the same stream; Hit rates of unique identifiers across tables (blank means no corresponding field)**
