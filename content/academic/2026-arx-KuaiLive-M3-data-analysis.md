@@ -71,11 +71,11 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 #### 各类记录的数量和字段分布
 
-![主要实体与行为记录的数量（横轴为对数刻度）](assets/kuailive-m3-data-analysis-report/zh/fig01_scale.png)
+![主要实体与行为记录的数量（横轴为对数刻度）](assets/kuailive-m3-data-analysis-report/fig01_scale-zh.png)
 
 **图 1　主要实体与行为记录的数量（横轴为对数刻度）**
 
-![18 张数据表的字段数与所属业务](assets/kuailive-m3-data-analysis-report/zh/fig24_schema_overview.png)
+![18 张数据表的字段数与所属业务](assets/kuailive-m3-data-analysis-report/fig24_schema_overview-zh.png)
 
 **图 2　18 张数据表的字段数与所属业务**
 
@@ -152,7 +152,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 以上检查可以重叠。用户可以浏览评论区而不发言，也可以点赞后再取消。分析曝光转化时，应重点核对分子超过分母、分母为零的记录，并对保留与剔除这些记录的结果分别估计。
 
-![行为记录的异常与一致性检查](assets/kuailive-m3-data-analysis-report/zh/fig14_quality.png)
+![行为记录的异常与一致性检查](assets/kuailive-m3-data-analysis-report/fig14_quality-zh.png)
 
 **图 3　行为记录的异常与一致性检查**
 
@@ -178,13 +178,13 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 64 维房间向量的范数，第 1 和第 99 百分位是 0.6497 和 0.9920，中间一半在 0.802 至 0.912。没有重复场次，所有分量均为有限值。房间向量和片段向量覆盖完全相同的一组场次。房间向量可用于整场检索和聚类，无法区分同一场的不同时间段。
 
-![房间向量的 L2 范数分布](assets/kuailive-m3-data-analysis-report/zh/fig12_embedding_norm.png)
+![房间向量的 L2 范数分布](assets/kuailive-m3-data-analysis-report/fig12_embedding_norm-zh.png)
 
 **图 4　房间向量的 L2 范数分布**
 
 短视频向量没有重复的视频编号，所有分量均为有限值。按单精度计算，范数与 1 的最大差值为 1.8e-07。各维标准差在 0.049 到 0.090 之间。
 
-![短视频向量各维度的均值和标准差](assets/kuailive-m3-data-analysis-report/zh/fig29_video_emb.png)
+![短视频向量各维度的均值和标准差](assets/kuailive-m3-data-analysis-report/fig29_video_emb-zh.png)
 
 **图 5　短视频向量各维度的均值和标准差**
 
@@ -200,7 +200,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 作者中女性占 54.97%，男性占 44.80%。31 至 40 岁人数最多，共 644,838 人（29.52%）。除空值外，性别和年龄另有 2,626 和 2,799 条明确标为 UNKNOWN。
 
-![不同性别、年龄和粉丝规模的作者占比](assets/kuailive-m3-data-analysis-report/zh/fig02_author_profile.png)
+![不同性别、年龄和粉丝规模的作者占比](assets/kuailive-m3-data-analysis-report/fig02_author_profile-zh.png)
 
 **图 6　不同性别、年龄和粉丝规模的作者占比**
 
@@ -208,7 +208,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 将评论的 Unix 毫秒时间戳换算为北京时间，评论高峰在 21:00，累计 1,043,233 条。分享按原始时钟汇总，高峰在 12:00，累计 24,421 条。由于分享时间的时区尚未确认，不据此推断两类互动的先后关系。
 
-![每小时的直播评论数与分享数](assets/kuailive-m3-data-analysis-report/zh/fig03_hourly.png)
+![每小时的直播评论数与分享数](assets/kuailive-m3-data-analysis-report/fig03_hourly-zh.png)
 
 **图 7　每小时的直播评论数与分享数**
 
@@ -218,7 +218,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 有 87,830 条评论以三个英文句点结尾（1.06%），其中 87,180 条恰好达到样本中的最长长度 43 个字符。这个规律提示文本可能被截断，句末省略号未必出自用户。
 
-![评论长度与表情标记](assets/kuailive-m3-data-analysis-report/zh/fig04_comment_text.png)
+![评论长度与表情标记](assets/kuailive-m3-data-analysis-report/fig04_comment_text-zh.png)
 
 **图 8　评论长度与表情标记**
 
@@ -228,7 +228,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 按聚合表逐行统计，平均进度达到 1 的有 19,478,824 行，占 34.86%。进度在 50% 至 55% 的占 4.55%，相邻两组分别占 2.81% 和 2.74%。每行可能合并多次播放，不能据此判断用户习惯在一半时划走。
 
-![短视频播放进度分布](assets/kuailive-m3-data-analysis-report/zh/fig05_play_progress.png)
+![短视频播放进度分布](assets/kuailive-m3-data-analysis-report/fig05_play_progress-zh.png)
 
 **图 9　短视频播放进度分布**
 
@@ -236,7 +236,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 聚合表共记录 58,280,434 次曝光。每百次曝光对应 37.77 次完播、4.61 次点赞、0.74 次评论、0.53 次分享和 0.27 次关注。各项行为可以重叠，图中各项均以曝光为分母。
 
-![按曝光次数归一化的短视频互动](assets/kuailive-m3-data-analysis-report/zh/fig06_funnel.png)
+![按曝光次数归一化的短视频互动](assets/kuailive-m3-data-analysis-report/fig06_funnel-zh.png)
 
 **图 10　按曝光次数归一化的短视频互动**
 
@@ -246,7 +246,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 每 100 次点赞对应 7.51 次取消，每 100 次关注对应 8.95 次取关。两种操作可能发生在不同日期，这里的计数比不能解释为本次点赞或关注被撤回的概率。
 
-![每名用户的短视频交互记录数](assets/kuailive-m3-data-analysis-report/zh/fig16_user_activity.png)
+![每名用户的短视频交互记录数](assets/kuailive-m3-data-analysis-report/fig16_user_activity-zh.png)
 
 **图 11　每名用户的短视频交互记录数**
 
@@ -254,7 +254,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 曝光最多的三个一级类目是明星娱乐（449.2 万次）、影视综（427.6 万次）、其他（390.6 万次）。按完播率排序，前三位是民生资讯（60.40%）、星座命理（60.01%）、时政资讯（49.97%），后三位从低到高是影视综（25.06%）、美妆（25.16%）、美食（27.09%）。喜剧和自拍的完播率分别为 48.07% 和 44.32%。
 
-![曝光量最多的 15 个一级类目及其完播率](assets/kuailive-m3-data-analysis-report/zh/fig07_category.png)
+![曝光量最多的 15 个一级类目及其完播率](assets/kuailive-m3-data-analysis-report/fig07_category-zh.png)
 
 **图 12　曝光量最多的 15 个一级类目及其完播率**
 
@@ -262,7 +262,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 时长分组的最后一组含恰好 600 秒的视频，完播率为 7.50%。若只看严格超过 600 秒的视频，带标签时为 7.50%，连同无标签视频一起计算则为 7.47%。比较类目时，最好先把时长相近的视频放在一起。
 
-![视频时长、视频数量与完播率](assets/kuailive-m3-data-analysis-report/zh/fig08_duration.png)
+![视频时长、视频数量与完播率](assets/kuailive-m3-data-analysis-report/fig08_duration-zh.png)
 
 **图 13　视频时长、视频数量与完播率**
 
@@ -286,7 +286,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 | AUTO_ENTER | 5,615,594 | 26.279% | 2.213% | 19.818% | 0.131% |
 | UNKNOWN | 1,155,317 | 19.430% | 1.002% | 0.111% | 2.794% |
 
-![播放入口与完播率](assets/kuailive-m3-data-analysis-report/zh/fig27_play_entry.png)
+![播放入口与完播率](assets/kuailive-m3-data-analysis-report/fig27_play_entry-zh.png)
 
 **图 14　播放入口与完播率**
 
@@ -319,7 +319,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 字段说明没有列出整数与状态的对应关系。沿用上表的推测，取消赞与新增赞的次数比为 2.08%。聚合表中的比值为 7.51%，两者不能互相替代。
 
-![点赞状态与新增关注](assets/kuailive-m3-data-analysis-report/zh/fig28_play_like_follow.png)
+![点赞状态与新增关注](assets/kuailive-m3-data-analysis-report/fig28_play_like_follow-zh.png)
 
 **图 15　点赞状态与新增关注**
 
@@ -331,7 +331,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 21,729 人共提交 25,403 份答卷。按每份答卷的首项统计，「开播就推」占 60.83%，「适当推荐」占 14.28%，「打赏」占 13.74%，「不想再看」占 11.15%。下表的用户数在各选项内分别去重。
 
-![问卷首选分布与追问填写率](assets/kuailive-m3-data-analysis-report/zh/fig09_questionnaire.png)
+![问卷首选分布与追问填写率](assets/kuailive-m3-data-analysis-report/fig09_questionnaire-zh.png)
 
 **图 16　问卷首选分布与追问填写率**
 
@@ -344,7 +344,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 | 打赏 | 3,491 | 100.00% | 2,972 | 2,872.9 | 2,926.78 | 144.41 | 41.71% |
 | 不想再看 | 2,832 | 23.52% | 2,614 | 2,625.7 | 2,761.05 | 78.85 | 37.44% |
 
-![不同问卷组的短视频人均曝光次数](assets/kuailive-m3-data-analysis-report/zh/fig15_question_behavior.png)
+![不同问卷组的短视频人均曝光次数](assets/kuailive-m3-data-analysis-report/fig15_question_behavior-zh.png)
 
 **图 17　不同问卷组的短视频人均曝光次数**
 
@@ -367,13 +367,13 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 | 评论或分享 | 短视频互动用户 | 20,824 | 99.88% | 94.92% |
 | 问卷答卷用户 | 短视频互动用户 | 21,706 | 99.89% | 98.96% |
 
-![用户重合度（交集占并集即 Jaccard 系数）](assets/kuailive-m3-data-analysis-report/zh/fig10_overlap.png)
+![用户重合度（交集占并集即 Jaccard 系数）](assets/kuailive-m3-data-analysis-report/fig10_overlap-zh.png)
 
 **图 18　用户重合度（交集占并集即 Jaccard 系数）**
 
 从场次看，668,995 场有评论（10.19%），77,272 场有分享（1.18%），6,502,107 场有向量（99.06%）。221,334 条分享记录中有 96.25% 分享成功。
 
-![直播场次覆盖率与分享成功率](assets/kuailive-m3-data-analysis-report/zh/fig11_coverage.png)
+![直播场次覆盖率与分享成功率](assets/kuailive-m3-data-analysis-report/fig11_coverage-zh.png)
 
 **图 19　直播场次覆盖率与分享成功率**
 
@@ -388,7 +388,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 | 直播评论 | 181,263 | 181,263 | 100.00% |
 | 短视频元数据 | 1,311,011 | 1,309,280 | 100.00% |
 
-![按作者性别、年龄和粉丝规模统计的视频完播率](assets/kuailive-m3-data-analysis-report/zh/fig13_author_engagement.png)
+![按作者性别、年龄和粉丝规模统计的视频完播率](assets/kuailive-m3-data-analysis-report/fig13_author_engagement-zh.png)
 
 **图 20　按作者性别、年龄和粉丝规模统计的视频完播率**
 
@@ -400,7 +400,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 92,530,214 条展示记录对应 41,691,227 个不同的用户与场次组合。17,579,293 个组合还出现在观看表，重合率为 **42.17%**。其中 735,589 个组合也出现在点赞明细，占重合组合的 4.18%。
 
-![用户与直播场次组合在三张表中的重合情况](assets/kuailive-m3-data-analysis-report/zh/fig15_live_funnel.png)
+![用户与直播场次组合在三张表中的重合情况](assets/kuailive-m3-data-analysis-report/fig15_live_funnel-zh.png)
 
 **图 21　用户与直播场次组合在三张表中的重合情况**
 
@@ -410,13 +410,13 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 21 类来源中，关注页（follow）占 55.72%，精选推荐流（featured_feed）占 16.70%，发现页信息流（find_feed）占 9.76%。另看关注状态，进入时已关注主播的会话占 61.10%，离开时占 61.61%。已关注的人也会从其他页面进入。
 
-![观看会话数最多的十个入口](assets/kuailive-m3-data-analysis-report/zh/fig16_entry_source.png)
+![观看会话数最多的十个入口](assets/kuailive-m3-data-analysis-report/fig16_entry_source-zh.png)
 
 **图 22　观看会话数最多的十个入口**
 
 按动作分为 8 类。上滑占 52.96%，点击占 36.37%。同样是从关注页来，点进直播间和滑到直播间也是两种不同的进入方式。
 
-![观看会话的进入动作分布](assets/kuailive-m3-data-analysis-report/zh/fig17_entry_action.png)
+![观看会话的进入动作分布](assets/kuailive-m3-data-analysis-report/fig17_entry_action-zh.png)
 
 **图 23　观看会话的进入动作分布**
 
@@ -437,7 +437,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 点击组的平均观看时长是上滑组的 8.1 倍，有点赞的会话比例是上滑组的 7.9 倍。自动进入只占全部会话的 0.30%。
 
-![主要来源的平均观看时长与点赞会话占比](assets/kuailive-m3-data-analysis-report/zh/fig23_source_quality.png)
+![主要来源的平均观看时长与点赞会话占比](assets/kuailive-m3-data-analysis-report/fig23_source_quality-zh.png)
 
 **图 24　主要来源的平均观看时长与点赞会话占比**
 
@@ -451,11 +451,11 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 单次观看平均 119.8 秒，时长不足 5 秒的会话占 45.43%。均值受到少量长会话影响，因此进一步比较不同时长组的互动情况。
 
-![单次直播观看时长分布](assets/kuailive-m3-data-analysis-report/zh/fig18_play_duration.png)
+![单次直播观看时长分布](assets/kuailive-m3-data-analysis-report/fig18_play_duration-zh.png)
 
 **图 25　单次直播观看时长分布**
 
-![不同时长会话中的互动比例](assets/kuailive-m3-data-analysis-report/zh/fig19_duration_engagement.png)
+![不同时长会话中的互动比例](assets/kuailive-m3-data-analysis-report/fig19_duration_engagement-zh.png)
 
 **图 26　不同时长会话中的互动比例**
 
@@ -469,13 +469,13 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 按北京时间，未进入的展示、观看进入和逐次点赞分别在 21:00（8.47%）、21:00（9.21%）、20:00（12.15%） 达到高峰。括号内为该小时占同类事件的比例。展示和进入最少的时段为凌晨 4 点至 5 点，点赞则早一小时。
 
-![展示、进入和点赞的北京时间分布](assets/kuailive-m3-data-analysis-report/zh/fig20_live_hour.png)
+![展示、进入和点赞的北京时间分布](assets/kuailive-m3-data-analysis-report/fig20_live_hour-zh.png)
 
 **图 27　展示、进入和点赞的北京时间分布**
 
 #### 3.4.5 展示次数与观看频率
 
-![按用户累计展示次数分组的会话与展示数量比](assets/kuailive-m3-data-analysis-report/zh/fig21_exposure_entry.png)
+![按用户累计展示次数分组的会话与展示数量比](assets/kuailive-m3-data-analysis-report/fig21_exposure_entry-zh.png)
 
 **图 28　按用户累计展示次数分组的会话与展示数量比**
 
@@ -494,7 +494,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 | 打赏 | 2,972 | 1,355.5 | 2,856.7 | 3.79% | 5.36% | 0.27% |
 | 不想再看 | 2,614 | 2,136.3 | 3,635.0 | 2.25% | 3.29% | 0.15% |
 
-![各答卷组的观看强度与互动强度](assets/kuailive-m3-data-analysis-report/zh/fig22_survey_live.png)
+![各答卷组的观看强度与互动强度](assets/kuailive-m3-data-analysis-report/fig22_survey_live-zh.png)
 
 **图 29　各答卷组的观看强度与互动强度**
 
@@ -521,13 +521,13 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 一场直播即使只播了半小时，也可能跨过午夜。按北京时间算，已知起止时间的直播有 919,961 场跨日（14.07%）。按 UTC 算，有 674,420 场（10.32%）。
 
-![开播时刻与已知时长分布](assets/kuailive-m3-data-analysis-report/zh/fig26_room_lifecycle.png)
+![开播时刻与已知时长分布](assets/kuailive-m3-data-analysis-report/fig26_room_lifecycle-zh.png)
 
 **图 30　开播时刻与已知时长分布**
 
 在时长已知的场次中，2 至 5 小时占 39.27%，1 至 2 小时占 27.34%。1,061,343 位主播平均开播 6.18 场，中位数为 2 场，第 90 百分位为 17 场，最多为 477 场。
 
-![短视频播放与直播开播的逐小时对照](assets/kuailive-m3-data-analysis-report/zh/fig30_new_hourly.png)
+![短视频播放与直播开播的逐小时对照](assets/kuailive-m3-data-analysis-report/fig30_new_hourly-zh.png)
 
 **图 31　短视频播放与直播开播的逐小时对照**
 
@@ -580,7 +580,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 | 逐次点赞 | 49,540,590 | 5.75% | 33.10% | 59.87% | 84.80% | 98.12% |
 | 评论 | 8,281,923 | 6.38% | 36.35% | 64.37% | 90.03% | 98.30% |
 
-![展示、进入、点赞和评论之前的同场片段覆盖率](assets/kuailive-m3-data-analysis-report/zh/fig31_segment_coverage.png)
+![展示、进入、点赞和评论之前的同场片段覆盖率](assets/kuailive-m3-data-analysis-report/fig31_segment_coverage-zh.png)
 
 **图 32　展示、进入、点赞和评论之前的同场片段覆盖率**
 
@@ -596,7 +596,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 以进入时刻为起点，离开时刻为终点。片段在这段时间结束就算匹配，恰好在离开时结束的除外。全部 35,806,596 次会话中，有 9,857,629 次符合条件（**27.53%**），其中 7,220,590 次在进入前一分钟也有片段结束。观众可能中途才进入，无法据此断定他看过整个片段。
 
-![按观看时长比较进入前与观看期间的覆盖率](assets/kuailive-m3-data-analysis-report/zh/fig33_segment_session.png)
+![按观看时长比较进入前与观看期间的覆盖率](assets/kuailive-m3-data-analysis-report/fig33_segment_session-zh.png)
 
 **图 33　按观看时长比较进入前与观看期间的覆盖率**
 
@@ -620,7 +620,7 @@ KuaiLive-M3 是快手公开的直播与短视频多模态推荐数据集。研�
 
 对同场保留的时点按时间排序，相邻时间间隔的中位数为 64.66 秒，第 25 和第 75 百分位分别为 57.92 秒和 215.44 秒。相邻片段之间的间隔变化较大，用固定条数定义历史会使实际回看时间不同。
 
-![同一场直播中相邻片段对的余弦相似度](assets/kuailive-m3-data-analysis-report/zh/fig34_segment_similarity.png)
+![同一场直播中相邻片段对的余弦相似度](assets/kuailive-m3-data-analysis-report/fig34_segment_similarity-zh.png)
 
 **图 34　同一场直播中相邻片段对的余弦相似度**
 
@@ -997,7 +997,7 @@ Q9 可把未进入的展示作为该次展示的负例，与进入记录分开�
 
 按源表非空标识去重。目标列默认与源列同名，live_stream_id 对应 live_id。1∶1 表示源表每个标识至多一行，N∶1 表示源表可以多行对应同一标识。
 
-![各表唯一标识的命中率（空白表示无对应字段）](assets/kuailive-m3-data-analysis-report/zh/fig25_relation_map.png)
+![各表唯一标识的命中率（空白表示无对应字段）](assets/kuailive-m3-data-analysis-report/fig25_relation_map-zh.png)
 
 **图 35　各表唯一标识的命中率（空白表示无对应字段）**
 
