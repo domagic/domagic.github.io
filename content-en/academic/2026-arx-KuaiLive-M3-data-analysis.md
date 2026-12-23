@@ -2,7 +2,7 @@
 title: "KuaiLive-M3 Dataset Analysis Report"
 slug: kuailive-m3-data-analysis-report
 type: academic
-tags: [live-streaming, dataset, data-analysis, multi-modal, cross-domain, technical-report]
+tags: [live-streaming|Live streaming, dataset|Dataset, data-analysis|Data analysis, multi-modal|Multimodal, cross-domain|Cross-domain, technical-report|Technical report]
 date: 2026-12-23T00:00:00.000Z
 visibility: public
 status: published
