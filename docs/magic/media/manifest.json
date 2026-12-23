@@ -373,6 +373,174 @@
       "urlPath": "/magic/media/academic/Room-Matters/fig2.png"
     },
     {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-01-en.png",
+      "sha256": "885828455fbd9ba9f29e0d97c482de65270212e49319b6c8dfbeee8e11a7b7c5",
+      "bytes": 204682,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-01-en.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-01-zh.png",
+      "sha256": "1db7d29da82cf375befaf08cfd3e107159b73c5529f4a6d03603011ab52931a6",
+      "bytes": 357527,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-01-zh.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-02-en.png",
+      "sha256": "96896eabe11b8a4eb46cb6e3eb3edd8683988d97e7d292855e670dd8fb438d7e",
+      "bytes": 223174,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-02-en.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-02-zh.png",
+      "sha256": "30450fbe2a2a0ac091e354ee1ed94d03c637f048f812de26a2f45b7534119eec",
+      "bytes": 290050,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-02-zh.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-03-en.png",
+      "sha256": "611179aee2cd96266e8f44751dcd98c6360d4a1cd85dcec20836984ffc7a1059",
+      "bytes": 148400,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-03-en.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-03-zh.png",
+      "sha256": "cbe2ad1a7794765406dac457a883a4add6033f0b3f3380d685efe05fec3a5c74",
+      "bytes": 266634,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-03-zh.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-04-en.png",
+      "sha256": "bf9ed64db6aa08f905c5e1d98e635d8960e8ec4bb2ecc8f44a214de1b6fa12cc",
+      "bytes": 137794,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-04-en.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-04-zh.png",
+      "sha256": "02dbe56b6c1162be0b952e28ce9321f3acc779099e20afd6cd75c68cf5fe9f25",
+      "bytes": 271422,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-04-zh.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-05-en.png",
+      "sha256": "d66cefbb29f25333dcfd7a5f20de60464430df7ea3bfeab53dae001879f2c976",
+      "bytes": 164139,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-05-en.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-05-zh.png",
+      "sha256": "5d54676f3878a6a2ae7ca45604514e4e017604f74968556db4867c485d560107",
+      "bytes": 282214,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-05-zh.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-06-en.png",
+      "sha256": "62a0b2da736c7c421feca67b7cabfce9fe9c8d5dbb41c269d3309d1ed34e1df2",
+      "bytes": 141528,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-06-en.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-06-zh.png",
+      "sha256": "51d64d300dba1975e2a673a954f7847c05f60de84543a11d4259be7cfcfd0d9d",
+      "bytes": 265431,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-06-zh.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-07-en.png",
+      "sha256": "6ebc24011d879ca4780180014de1dea8ce154079e6c97dd64affe745e1596593",
+      "bytes": 164779,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-07-en.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-07-zh.png",
+      "sha256": "0d6b5233a0eeb8da16fb342a85412d7a508ec583d19c3e6156b1deff3e395a9a",
+      "bytes": 266593,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-07-zh.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-08-en.png",
+      "sha256": "2564830c5bb9fa677ff380e7abfb6c637205ba8a9e88bf631a2e0fe8ae53cf21",
+      "bytes": 165675,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-08-en.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-08-zh.png",
+      "sha256": "e283d195013bfadcc3a7564f48b8d0fbfbe2c8714593df091061151a2f54c688",
+      "bytes": 334955,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-08-zh.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-09-en.png",
+      "sha256": "bcaba338b7610dac7a804aaae8efe8eba62a37fba3c678c0105b5ba0fbc2d4a9",
+      "bytes": 196562,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-09-en.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-09-zh.png",
+      "sha256": "28c0843b00ae782305d332070859f4e93af72f3393d091df2d370eadbbe1aa78",
+      "bytes": 321760,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-09-zh.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-10-en.png",
+      "sha256": "d2dd343b53ad82295451e28234abb0c9c09d088a04a79856dcbe088a1a13b1e5",
+      "bytes": 217747,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-10-en.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-10-zh.png",
+      "sha256": "6db06a5f30e27d58077ab24b011df3a72aac762f84ed67561d2a3625c86c45b2",
+      "bytes": 387412,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-10-zh.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-11-en.png",
+      "sha256": "0257c56f2a2e42331bbf43f993a01eb84a346c61163e3b9cdd27f9e533d60f4a",
+      "bytes": 136669,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-11-en.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-11-zh.png",
+      "sha256": "a1991e0e93785aa3ff2b6218cb48459cc4b77fd90c3f8a6bec474efb5435f1e9",
+      "bytes": 281643,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-11-zh.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-12-en.png",
+      "sha256": "a9c831c9f61a78534d32630f6ee3942ffab30c4ed68800b6fbb3ba8ec8f2e3e7",
+      "bytes": 180099,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-12-en.png"
+    },
+    {
+      "relPath": "academic/assets/kuailive-m3-data-analysis-report/pack-12-zh.png",
+      "sha256": "ce37c6c0095ee941e518ccc50cd7b15e26029f3bd772e7f88a96142e4f5d063e",
+      "bytes": 341570,
+      "mime": "image/png",
+      "urlPath": "/magic/media/academic/kuailive-m3-data-analysis-report/pack-12-zh.png"
+    },
+    {
       "relPath": "blog/assets/derivative-instantaneous-rate/figure-01.png",
       "sha256": "df8b3348047366f689238ce8144e68a05cdf70cc5d84c12863b8dae42f5f0e82",
       "bytes": 57800,
